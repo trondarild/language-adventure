@@ -1,6 +1,7 @@
 {
   "situations": {
-    "meet": "Faire connaissance"
+    "meet": "Faire connaissance",
+    "numbers": "Les nombres"
   },
   "phrases": {
     "bonjour": {
@@ -22,6 +23,93 @@
       "t": "merci",
       "en": "thank you",
       "sit": "meet"
+    },
+    "comment": {
+      "t": "comment",
+      "en": "how / what",
+      "sit": "meet",
+      "need": "To ask a name, French asks “how”."
+    },
+    "vousvous": {
+      "t": "vous vous appelez",
+      "en": "you are called (polite)",
+      "sit": "meet",
+      "need": "With someone you do not know, use vous."
+    },
+    "tutappelles": {
+      "t": "tu t'appelles",
+      "en": "you are called (familiar)",
+      "sit": "meet"
+    },
+    "quelage": {
+      "t": "quel âge",
+      "en": "what age",
+      "sit": "meet"
+    },
+    "valise": {
+      "t": "la valise",
+      "en": "the suitcase",
+      "sit": "meet"
+    },
+    "n1": {
+      "t": "un",
+      "en": "1",
+      "sit": "numbers",
+      "need": "Listen for 1 again."
+    },
+    "n2": {
+      "t": "deux",
+      "en": "2",
+      "sit": "numbers",
+      "need": "Listen for 2 again."
+    },
+    "n3": {
+      "t": "trois",
+      "en": "3",
+      "sit": "numbers",
+      "need": "Listen for 3 again."
+    },
+    "n4": {
+      "t": "quatre",
+      "en": "4",
+      "sit": "numbers",
+      "need": "Listen for 4 again."
+    },
+    "n5": {
+      "t": "cinq",
+      "en": "5",
+      "sit": "numbers",
+      "need": "Listen for 5 again."
+    },
+    "n6": {
+      "t": "six",
+      "en": "6",
+      "sit": "numbers",
+      "need": "Listen for 6 again."
+    },
+    "n7": {
+      "t": "sept",
+      "en": "7",
+      "sit": "numbers",
+      "need": "Listen for 7 again."
+    },
+    "n8": {
+      "t": "huit",
+      "en": "8",
+      "sit": "numbers",
+      "need": "Listen for 8 again."
+    },
+    "n9": {
+      "t": "neuf",
+      "en": "9",
+      "sit": "numbers",
+      "need": "Listen for 9 again."
+    },
+    "n10": {
+      "t": "dix",
+      "en": "10",
+      "sit": "numbers",
+      "need": "Listen for 10 again."
     }
   },
   "lines": {
@@ -58,13 +146,75 @@
     },
     "goCafe": {
       "who": "helper",
-      "t": "Super ! Va au café, sur la place. Gaston a des nouvelles pour toi.",
-      "en": "Great! Go to the café on the square. Gaston has news for you."
+      "t": "Tu as ta valise ? Parfait. Va au café, sur la place. Gaston a des nouvelles pour toi.",
+      "en": "Got your suitcase? Perfect. Go to the café on the square. Gaston has news for you."
     },
     "wait": {
       "who": "helper",
-      "t": "Attends ! Bonjour !",
-      "en": "Wait! Hello!"
+      "t": "Attends ! Tu n'oublies rien ?",
+      "en": "Wait! Aren't you forgetting something?"
+    },
+    "goBag": {
+      "who": "helper",
+      "t": "Super ! Et ta valise ? Demande à la dame de la gare, là-bas.",
+      "en": "Great! And your suitcase? Ask the lady at the station, over there.",
+      "words": [
+        "valise"
+      ]
+    },
+    "chiefHello": {
+      "who": "chief",
+      "t": "Bonjour.",
+      "en": "Hello."
+    },
+    "chiefAsk": {
+      "who": "chief",
+      "t": "Bonjour. Je peux vous aider ?",
+      "en": "Hello. Can I help you?"
+    },
+    "chiefName": {
+      "who": "chief",
+      "t": "Je m'appelle Odile. Je suis la cheffe de gare. Vous cherchez une valise ?",
+      "en": "My name is Odile. I'm the station master. Are you looking for a suitcase?",
+      "words": [
+        "appelle",
+        "valise"
+      ]
+    },
+    "chiefTu": {
+      "who": "chief",
+      "t": "« Tu » ? On ne se connaît pas ! Dites « vous ».",
+      "en": "“Tu”? We don't know each other! Say “vous”."
+    },
+    "chiefAge": {
+      "who": "chief",
+      "t": "Mon âge ? Quelle question !",
+      "en": "My age? What a question!"
+    },
+    "chiefPardon": {
+      "who": "chief",
+      "t": "Pardon ?",
+      "en": "Sorry?"
+    },
+    "lockerAt": {
+      "who": "chief",
+      "t": "La valise est dans le casier numéro {n}.",
+      "en": "The suitcase is in locker number {n}."
+    },
+    "lockerNo": {
+      "who": "chief",
+      "t": "Non. Écoutez bien : le casier numéro {n}.",
+      "en": "No. Listen carefully: locker number {n}."
+    },
+    "lockerDone": {
+      "who": "chief",
+      "t": "Voilà votre valise. Bon séjour !",
+      "en": "Here is your suitcase. Enjoy your stay!"
+    },
+    "chiefBye": {
+      "who": "chief",
+      "t": "Bonne journée !",
+      "en": "Have a nice day!"
     }
   },
   "exchanges": {
@@ -110,10 +260,69 @@
           ]
         }
       ],
-      "end": "goCafe"
+      "end": "goBag"
+    },
+    "askName": {
+      "type": "build",
+      "line": "chiefAsk",
+      "goal": "Ask for her name, politely.",
+      "tiles": [
+        "comment",
+        "vousvous",
+        "tutappelles",
+        "quelage",
+        "appelle"
+      ],
+      "rules": [
+        {
+          "re": "^comment vousvous$",
+          "reply": "chiefName",
+          "ex": [
+            "comment",
+            "vousvous"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^comment tutappelles$",
+          "reply": "chiefTu",
+          "ex": [
+            "comment",
+            "tutappelles"
+          ],
+          "miss": "vousvous"
+        },
+        {
+          "re": "^quelage",
+          "reply": "chiefAge",
+          "ex": [
+            "quelage"
+          ],
+          "miss": "comment"
+        }
+      ],
+      "fallback": {
+        "reply": "chiefPardon",
+        "miss": "comment"
+      }
+    },
+    "locker": {
+      "type": "number",
+      "goal": "Open the locker you hear. There are two to check.",
+      "line": "lockerAt",
+      "retry": "lockerNo",
+      "done": "lockerDone",
+      "min": 1,
+      "max": 10,
+      "rounds": 2
     }
   },
   "ui": {
-    "goal.greet": "Someone is waiting on the platform. Say hello."
+    "goal.greet": "Someone is waiting on the platform. Say hello.",
+    "goal.chief": "Your suitcase is missing. Find out who is in charge here: ask their name.",
+    "goal.bag": "Get your suitcase back. Listen for the number."
+  },
+  "items": {
+    "bag": "suitcase"
   }
 }

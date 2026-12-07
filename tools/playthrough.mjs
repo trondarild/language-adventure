@@ -83,6 +83,39 @@ try {
       if (!b) throw new Error('nothing to continue');
       b.click();
     }),
+    /* answer whatever exchange is on screen, correctly, up to its closing line */
+    solve: async () => {
+      for (let i = 0; i < 12; i++) {
+        const more = await run(() => {
+          const panel = document.getElementById('panel'), ex = Lang.current;
+          if (panel.hidden || panel.querySelector('.next, [data-suggest]')) return false;
+          const click = sel => { const b = panel.querySelector(sel); if (!b) throw new Error('nothing matches ' + sel); b.click(); };
+          if (ex.type === 'choice') click(`[data-choice="${ex.turns[Lang.turn].choices.findIndex(c => c.ok)}"]`);
+          else if (ex.type === 'build') {
+            ex.rules.find(r => r.ok).ex.forEach(t => click(`.bank [data-tile="${t}"]`));
+            click('.submit');
+          } else if (ex.max <= 10) click(`[data-num="${Lang.answer}"]`);
+          else { String(Lang.answer).split('').forEach(d => click(`[data-digit="${d}"]`)); click('.ok'); }
+          return true;
+        });
+        await sleep(150);
+        if (!more) return;
+      }
+      throw new Error('exchange did not finish');
+    },
+    /* give one wrong answer */
+    slip: () => run(() => {
+      const panel = document.getElementById('panel'), ex = Lang.current;
+      if (ex.type === 'choice') panel.querySelector(`[data-choice="${ex.turns[Lang.turn].choices.findIndex(c => !c.ok)}"]`).click();
+      else if (ex.type === 'build') { panel.querySelector('.bank [data-tile]').click(); panel.querySelector('.submit').click(); }
+      else if (ex.max <= 10) panel.querySelector(`[data-num="${Lang.answer % 10 + 1}"]`).click();
+      else { panel.querySelector('[data-digit="1"]').click(); panel.querySelector('.ok').click(); }
+    }),
+    suggestion: async answer => run(answer => {
+      const b = document.querySelector(`#panel [data-suggest="${answer}"]`);
+      if (!b) throw new Error('no support suggestion on screen');
+      b.click();
+    }, answer),
     exit: edge => run(edge => { const w = App.world(); w.pos.x = edge === 'right' ? App.content.game.art.width - 5 : 5; }, edge),
     reload: async () => { await send('Page.reload'); await sleep(300); await ready(); },
     expect: want => run(want => {
@@ -90,7 +123,9 @@ try {
       const bad = [];
       if (want.scene && want.scene !== got.scene) bad.push(`scene is ${got.scene}`);
       for (const f of want.flags || []) if (!got.flags[f]) bad.push(`flag ${f} not set`);
-      if (want.items && JSON.stringify(want.items) !== JSON.stringify(got.items)) bad.push(`items are ${JSON.stringify(got.items)}`);
+      const sorted = o => JSON.stringify(Object.entries(o).sort());
+      if (want.items && sorted(want.items) !== sorted(got.items)) bad.push(`items are ${JSON.stringify(got.items)}`);
+      if (want.support && want.support !== Lang.support) bad.push(`support is ${Lang.support}`);
       if ('coins' in want && want.coins !== got.coins) bad.push(`coins are ${got.coins}`);
       for (const p of want.journal || []) if (!got.journal.includes(p)) bad.push(`journal lacks ${p}`);
       for (const p of want.needs || []) if (!got.needs.includes(p)) bad.push(`needs lack ${p}`);
@@ -107,7 +142,10 @@ try {
     const script = JSON.parse(readFileSync(join(ROOT, 'tests', `${level}.json`), 'utf8'));
     for (const [n, step] of script.entries()) {
       const [kind, arg] = Object.entries(step)[0];
-      try { await steps[kind](arg); await sleep(kind === 'talk' || kind === 'exit' ? 250 : 120); }
+      try {
+        /* decline support suggestions unless the script is about to answer one */
+        if (kind !== 'suggestion') await run(() => document.querySelector('#panel [data-suggest="no"]')?.click());
+        await steps[kind](arg); await sleep(kind === 'talk' || kind === 'exit' ? 250 : 120); }
       catch (e) { throw new Error(`${level} step ${n} (${kind}): ${e.message}`); }
     }
     console.log(`${level}: ${script.length} steps passed`);

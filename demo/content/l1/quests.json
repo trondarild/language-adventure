@@ -43,9 +43,66 @@
     },
     {
       "if": {
-        "flag": "restored"
+        "all": [
+          {
+            "flag": "restored"
+          },
+          {
+            "not": {
+              "flag": "errand"
+            }
+          }
+        ]
       },
-      "text": "goal.end"
+      "text": "goal.helper"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "errand"
+          },
+          {
+            "not": {
+              "flag": "kitchen"
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "has": "bread"
+                },
+                {
+                  "has": "milk"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "text": "goal.shop"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "errand"
+          },
+          {
+            "not": {
+              "flag": "kitchen"
+            }
+          }
+        ]
+      },
+      "text": "goal.back"
+    },
+    {
+      "if": {
+        "flag": "kitchen"
+      },
+      "text": "goal.free"
     }
   ],
   "replay": [
@@ -68,10 +125,69 @@
         ]
       },
       "line": "keyAt"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "errand"
+          },
+          {
+            "not": {
+              "flag": "kitchen"
+            }
+          }
+        ]
+      },
+      "line": "errandList"
     }
   ],
   "interactions": {
     "owner": [
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "errand"
+            },
+            {
+              "not": {
+                "flag": "kitchen"
+              }
+            },
+            {
+              "not": {
+                "has": "milk"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "buyMilk",
+            "then": [
+              {
+                "run": "payMilk",
+                "then": [
+                  {
+                    "give": "milk"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "flag": "kitchen"
+        },
+        "do": [
+          {
+            "run": "till"
+          }
+        ]
+      },
       {
         "if": {
           "not": {
@@ -163,6 +279,16 @@
       }
     ],
     "bakeryDoor": [
+      {
+        "if": {
+          "flag": "restored"
+        },
+        "do": [
+          {
+            "go": "bakery"
+          }
+        ]
+      },
       {
         "do": [
           {
@@ -327,7 +453,7 @@
         },
         "do": [
           {
-            "say": "done"
+            "say": "deskLook"
           }
         ]
       },
@@ -347,15 +473,10 @@
     "helperInn": [
       {
         "if": {
-          "flag": "restored"
-        },
-        "do": [
-          {
-            "say": "done"
+          "not": {
+            "flag": "restored"
           }
-        ]
-      },
-      {
+        },
         "do": [
           {
             "run": "clean",
@@ -364,6 +485,188 @@
                 "set": "restored"
               }
             ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "flag": "errand"
+          }
+        },
+        "do": [
+          {
+            "run": "errand",
+            "then": [
+              {
+                "set": "errand"
+              },
+              {
+                "earn": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "not": {
+                "flag": "kitchen"
+              }
+            },
+            {
+              "has": "bread"
+            },
+            {
+              "has": "milk"
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "unpack",
+            "then": [
+              {
+                "take": "bread"
+              },
+              {
+                "take": "milk"
+              },
+              {
+                "set": "kitchen"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "flag": "kitchen"
+          }
+        },
+        "do": [
+          {
+            "say": "errandList"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": "kitchenDone"
+          }
+        ]
+      }
+    ],
+    "bakeryExit": [
+      {
+        "do": [
+          {
+            "go": "square",
+            "at": [
+              695,
+              420
+            ]
+          }
+        ]
+      }
+    ],
+    "baker": [
+      {
+        "if": {
+          "flag": "kitchen"
+        },
+        "do": [
+          {
+            "run": "orders"
+          }
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "flag": "errand"
+          }
+        },
+        "do": [
+          {
+            "say": "bakerHello"
+          }
+        ]
+      },
+      {
+        "if": {
+          "has": "bread"
+        },
+        "do": [
+          {
+            "say": "bakerBye"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "run": "buyBread",
+            "then": [
+              {
+                "run": "buyCroissants",
+                "then": [
+                  {
+                    "run": "payBread",
+                    "then": [
+                      {
+                        "give": "bread"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "kitchenDoor": [
+      {
+        "if": {
+          "flag": "kitchen"
+        },
+        "do": [
+          {
+            "go": "kitchen"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": "notYet"
+          }
+        ]
+      }
+    ],
+    "kitchenExit": [
+      {
+        "do": [
+          {
+            "go": "inn",
+            "at": [
+              575,
+              470
+            ]
+          }
+        ]
+      }
+    ],
+    "pantry": [
+      {
+        "do": [
+          {
+            "say": "pantryLook"
           }
         ]
       }

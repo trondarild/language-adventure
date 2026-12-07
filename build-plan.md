@@ -42,6 +42,8 @@ Status: built. All three conditions are met in automated tests; the user's play 
 - Add recurrence: items in the journal's "needs" are fed back into later requests.
 - Add the support-level suggestion after a run of successes or failures.
 
+Status: the mechanics listed above are built and pass automated tests. Content is thin: an estimated 20 to 30 minutes including repeatable practice, short of the target. The user's play test is outstanding.
+
 Done when a play session of about an hour holds together. This is the point to judge the central question, whether the language carries the game, and to change the mechanics if it does not. Writing the later levels waits for that judgement.
 
 ### Phases 3 to 6: one level each

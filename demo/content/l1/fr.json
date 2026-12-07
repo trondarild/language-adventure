@@ -2,7 +2,9 @@
   "situations": {
     "cafe": "Au café",
     "find": "Trouver un objet",
-    "home": "À l'auberge"
+    "home": "À l'auberge",
+    "bakery": "À la boulangerie",
+    "money": "Les prix"
   },
   "phrases": {
     "voudrais": {
@@ -105,6 +107,186 @@
       "t": "On y va !",
       "en": "Let's go!",
       "sit": "home"
+    },
+    "je": {
+      "t": "je",
+      "en": "I",
+      "sit": "bakery"
+    },
+    "voudraisw": {
+      "t": "voudrais",
+      "en": "would like",
+      "sit": "bakery",
+      "need": "Say what you would like: je voudrais."
+    },
+    "un": {
+      "t": "un",
+      "en": "a (masculine)",
+      "sit": "bakery",
+      "need": "Un goes with masculine words."
+    },
+    "une": {
+      "t": "une",
+      "en": "a (feminine)",
+      "sit": "bakery",
+      "need": "Une goes with feminine words."
+    },
+    "deux": {
+      "t": "deux",
+      "en": "two",
+      "sit": "bakery"
+    },
+    "trois": {
+      "t": "trois",
+      "en": "three",
+      "sit": "bakery"
+    },
+    "quatre": {
+      "t": "quatre",
+      "en": "four",
+      "sit": "bakery"
+    },
+    "douze": {
+      "t": "douze",
+      "en": "twelve",
+      "sit": "bakery"
+    },
+    "et": {
+      "t": "et",
+      "en": "and",
+      "sit": "bakery"
+    },
+    "baguettes": {
+      "t": "baguettes",
+      "en": "baguettes",
+      "sit": "bakery",
+      "need": "More than one: listen for the number."
+    },
+    "baguettew": {
+      "t": "baguette",
+      "en": "baguette",
+      "sit": "bakery"
+    },
+    "croissantw": {
+      "t": "croissant",
+      "en": "croissant",
+      "sit": "bakery"
+    },
+    "croissants": {
+      "t": "croissants",
+      "en": "croissants",
+      "sit": "bakery",
+      "need": "How many croissants?"
+    },
+    "painw": {
+      "t": "pain",
+      "en": "loaf (masculine)",
+      "sit": "bakery"
+    },
+    "tartew": {
+      "t": "tarte",
+      "en": "tart (feminine)",
+      "sit": "bakery"
+    },
+    "tartes": {
+      "t": "tartes",
+      "en": "tarts",
+      "sit": "bakery"
+    },
+    "du": {
+      "t": "du",
+      "en": "some (masculine)",
+      "sit": "cafe",
+      "need": "Some of a masculine thing: du."
+    },
+    "dela": {
+      "t": "de la",
+      "en": "some (feminine)",
+      "sit": "cafe",
+      "need": "Some of a feminine thing: de la."
+    },
+    "des": {
+      "t": "des",
+      "en": "some (plural)",
+      "sit": "cafe"
+    },
+    "lait": {
+      "t": "lait",
+      "en": "milk",
+      "sit": "cafe"
+    },
+    "confiture": {
+      "t": "confiture",
+      "en": "jam",
+      "sit": "cafe"
+    },
+    "pain": {
+      "t": "du pain",
+      "en": "some bread",
+      "sit": "home"
+    },
+    "dulait": {
+      "t": "du lait",
+      "en": "some milk",
+      "sit": "home"
+    },
+    "jai": {
+      "t": "j'ai",
+      "en": "I have",
+      "sit": "home",
+      "need": "To have something: j'ai, from avoir."
+    },
+    "combien": {
+      "t": "combien",
+      "en": "how much / how many",
+      "sit": "money"
+    },
+    "euros": {
+      "t": "euros",
+      "en": "euros",
+      "sit": "money"
+    },
+    "n20": {
+      "t": "vingt",
+      "en": "20",
+      "sit": "money",
+      "need": "Prices around this number need another listen."
+    },
+    "n30": {
+      "t": "trente",
+      "en": "30",
+      "sit": "money",
+      "need": "Prices around this number need another listen."
+    },
+    "n40": {
+      "t": "quarante",
+      "en": "40",
+      "sit": "money",
+      "need": "Prices around this number need another listen."
+    },
+    "n50": {
+      "t": "cinquante",
+      "en": "50",
+      "sit": "money",
+      "need": "Prices around this number need another listen."
+    },
+    "n60": {
+      "t": "soixante",
+      "en": "60",
+      "sit": "money",
+      "need": "Prices around this number need another listen."
+    },
+    "n80": {
+      "t": "quatre-vingts",
+      "en": "80",
+      "sit": "money",
+      "need": "Prices around this number need another listen."
+    },
+    "n100": {
+      "t": "cent",
+      "en": "100",
+      "sit": "money",
+      "need": "Prices around this number need another listen."
     }
   },
   "lines": {
@@ -128,8 +310,8 @@
     },
     "forgot": {
       "who": "owner",
-      "t": "Un café… Vous oubliez quelque chose ?",
-      "en": "A coffee… Aren't you forgetting something?"
+      "t": "Et… vous oubliez quelque chose ?",
+      "en": "And… aren't you forgetting something?"
     },
     "tea": {
       "who": "owner",
@@ -198,13 +380,242 @@
     },
     "done": {
       "who": "helper",
-      "t": "Voilà ! La première salle est prête.",
-      "en": "There! The first room is ready."
+      "t": "Voilà ! La première salle est prête. Et la cuisine ?",
+      "en": "There! The first room is ready. And the kitchen?"
     },
     "chat": {
       "who": "owner",
       "t": "Bonne journée !",
       "en": "Have a nice day!"
+    },
+    "errand1": {
+      "who": "helper",
+      "t": "La cuisine est vide ! Il faut deux baguettes, quatre croissants et du lait. Combien de croissants ?",
+      "en": "The kitchen is empty! We need two baguettes, four croissants and some milk. How many croissants?",
+      "words": [
+        "combien",
+        "croissants"
+      ]
+    },
+    "errandNo": {
+      "who": "helper",
+      "t": "Non ! Écoute : deux baguettes, quatre croissants et du lait.",
+      "en": "No! Listen: two baguettes, four croissants and some milk."
+    },
+    "errand2": {
+      "who": "helper",
+      "t": "Oui. Les baguettes et les croissants, tu les trouves où ?",
+      "en": "Yes. The baguettes and croissants: where do you find them?"
+    },
+    "errandPlace": {
+      "who": "helper",
+      "t": "Mais non ! Pour le pain, c'est la boulangerie.",
+      "en": "No, no! For bread it's the bakery."
+    },
+    "errandGo": {
+      "who": "helper",
+      "t": "Voilà vingt euros. Le lait, demande à Gaston.",
+      "en": "Here are twenty euros. Ask Gaston for the milk."
+    },
+    "errandList": {
+      "who": "helper",
+      "t": "Il faut deux baguettes, quatre croissants et du lait.",
+      "en": "We need two baguettes, four croissants and some milk.",
+      "words": [
+        "baguettes",
+        "croissants",
+        "dulait"
+      ]
+    },
+    "bakerHello": {
+      "who": "baker",
+      "t": "Bonjour ! Bienvenue !",
+      "en": "Hello! Welcome!"
+    },
+    "bakerAsk": {
+      "who": "baker",
+      "t": "Bonjour ! Qu'est-ce que je vous sers ?",
+      "en": "Hello! What can I get you?"
+    },
+    "bakerAnd": {
+      "who": "baker",
+      "t": "Deux baguettes. Et avec ça ?",
+      "en": "Two baguettes. And with that?"
+    },
+    "bakerSum": {
+      "who": "baker",
+      "t": "Quatre croissants. Très bien.",
+      "en": "Four croissants. Very good."
+    },
+    "bakerMany": {
+      "who": "baker",
+      "t": "Combien ? Je ne comprends pas.",
+      "en": "How many? I don't understand."
+    },
+    "bakerPlease": {
+      "who": "baker",
+      "t": "Oui… et le petit mot ?",
+      "en": "Yes… and the little word?"
+    },
+    "bakerPardon": {
+      "who": "baker",
+      "t": "Pardon ?",
+      "en": "Sorry?"
+    },
+    "bakerBye": {
+      "who": "baker",
+      "t": "Merci, bonne journée !",
+      "en": "Thank you, have a nice day!"
+    },
+    "price": {
+      "who": "baker",
+      "t": "Ça fait {n} euros.",
+      "en": "That comes to {n} euros.",
+      "words": [
+        "euros"
+      ]
+    },
+    "priceNo": {
+      "who": "baker",
+      "t": "Non, ça fait {n} euros.",
+      "en": "No, that comes to {n} euros."
+    },
+    "paid": {
+      "who": "baker",
+      "t": "Merci beaucoup !",
+      "en": "Thank you very much!"
+    },
+    "milkAsk": {
+      "who": "owner",
+      "t": "Du lait ? J'ai du lait. Demandez-moi !",
+      "en": "Milk? I have milk. Ask me!",
+      "words": [
+        "du",
+        "lait"
+      ]
+    },
+    "milkYes": {
+      "who": "owner",
+      "t": "Bien sûr. Voilà le lait.",
+      "en": "Of course. Here is the milk."
+    },
+    "milkArticle": {
+      "who": "owner",
+      "t": "« Le lait », c'est masculin : DU lait.",
+      "en": "“Le lait” is masculine: DU lait."
+    },
+    "milkJam": {
+      "who": "owner",
+      "t": "De la confiture ? Je n'en ai pas. C'est le lait que vous voulez, non ?",
+      "en": "Jam? I have none. It's milk you want, isn't it?"
+    },
+    "milkPrice": {
+      "who": "owner",
+      "t": "Ça fait {n} euros.",
+      "en": "That comes to {n} euros."
+    },
+    "milkPriceNo": {
+      "who": "owner",
+      "t": "Non, non : {n} euros.",
+      "en": "No, no: {n} euros."
+    },
+    "milkPaid": {
+      "who": "owner",
+      "t": "Merci !",
+      "en": "Thank you!"
+    },
+    "unpack1": {
+      "who": "helper",
+      "t": "Alors, tu as tout ?",
+      "en": "So, have you got everything?"
+    },
+    "unpackNo": {
+      "who": "helper",
+      "t": "Hein ? Tu AS quelque chose, tu n'ES pas quelque chose !",
+      "en": "What? You HAVE something, you ARE not something!"
+    },
+    "unpackNone": {
+      "who": "helper",
+      "t": "Rien ? Mais regarde ton sac !",
+      "en": "Nothing? But look in your bag!"
+    },
+    "unpackEnd": {
+      "who": "helper",
+      "t": "Magnifique. La cuisine est prête ! Va voir : la porte au fond.",
+      "en": "Wonderful. The kitchen is ready! Go and look: the door at the back."
+    },
+    "kitchenDone": {
+      "who": "helper",
+      "t": "Va voir la cuisine !",
+      "en": "Go and see the kitchen!"
+    },
+    "notYet": {
+      "who": "hero",
+      "t": "La cuisine est vide. Pas encore.",
+      "en": "The kitchen is empty. Not yet."
+    },
+    "deskLook": {
+      "who": "hero",
+      "t": "Un vieux carnet de réservations.",
+      "en": "An old reservations book."
+    },
+    "pantryLook": {
+      "who": "hero",
+      "t": "Du pain, du lait… tout est là.",
+      "en": "Bread, milk… it's all there."
+    },
+    "tillAsk": {
+      "who": "owner",
+      "t": "Vous m'aidez à la caisse ? Ça fait {n} euros.",
+      "en": "Will you help me at the till? It comes to {n} euros.",
+      "words": [
+        "euros"
+      ]
+    },
+    "tillNo": {
+      "who": "owner",
+      "t": "Pas tout à fait. {n} euros.",
+      "en": "Not quite. {n} euros."
+    },
+    "tillDone": {
+      "who": "owner",
+      "t": "Parfait, merci pour l'aide !",
+      "en": "Perfect, thanks for the help!"
+    },
+    "orderA": {
+      "who": "baker",
+      "t": "Pour madame Roux : une tarte et deux croissants.",
+      "en": "For Mrs Roux: a tart and two croissants."
+    },
+    "orderB": {
+      "who": "baker",
+      "t": "Pour monsieur Petit : un pain et trois croissants.",
+      "en": "For Mr Petit: a loaf and three croissants."
+    },
+    "orderC": {
+      "who": "baker",
+      "t": "Pour l'école : deux tartes et un pain.",
+      "en": "For the school: two tarts and a loaf."
+    },
+    "orderD": {
+      "who": "baker",
+      "t": "Pour le port : trois baguettes et une tarte.",
+      "en": "For the harbour: three baguettes and a tart."
+    },
+    "orderRight": {
+      "who": "baker",
+      "t": "C'est exactement ça. Merci !",
+      "en": "That's exactly it. Thank you!"
+    },
+    "orderGender": {
+      "who": "baker",
+      "t": "Attention : UN pain, UNE tarte.",
+      "en": "Careful: UN pain, UNE tarte."
+    },
+    "orderNo": {
+      "who": "baker",
+      "t": "Hmm, ce n'est pas la commande. Écoutez encore.",
+      "en": "Hmm, that's not the order. Listen again."
     }
   },
   "exchanges": {
@@ -226,27 +637,48 @@
         {
           "re": "^(bonjour )?voudrais cafe svp( merci)?$",
           "reply": "served",
-          "ok": true
+          "ok": true,
+          "ex": [
+            "voudrais",
+            "cafe",
+            "svp"
+          ]
         },
         {
           "re": "^(bonjour )?voudrais cafe( merci)?$",
           "reply": "forgot",
-          "miss": "svp"
+          "miss": "svp",
+          "ex": [
+            "voudrais",
+            "cafe"
+          ]
         },
         {
           "re": "^(bonjour )?voudrais the( svp)?( merci)?$",
           "reply": "tea",
-          "miss": "cafe"
+          "miss": "cafe",
+          "ex": [
+            "voudrais",
+            "the"
+          ]
         },
         {
           "re": "^(bonjour )?voudrais croissant( svp)?( merci)?$",
           "reply": "crois",
-          "miss": "cafe"
+          "miss": "cafe",
+          "ex": [
+            "voudrais",
+            "croissant"
+          ]
         },
         {
           "re": "^(bonjour )?voudrais baguette( svp)?( merci)?$",
           "reply": "bread",
-          "miss": "cafe"
+          "miss": "cafe",
+          "ex": [
+            "voudrais",
+            "baguette"
+          ]
         }
       ],
       "fallback": {
@@ -271,7 +703,12 @@
         {
           "re": "^ou est cle( auberge)?( svp)?$",
           "reply": "keyAt",
-          "ok": true
+          "ok": true,
+          "ex": [
+            "ou",
+            "est",
+            "cle"
+          ]
         }
       ],
       "fallback": {
@@ -300,6 +737,506 @@
         }
       ],
       "end": "done"
+    },
+    "errand": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "errand1",
+          "choices": [
+            {
+              "t": "Quatre.",
+              "words": [
+                "quatre"
+              ],
+              "ok": true
+            },
+            {
+              "t": "Deux.",
+              "reply": "errandNo",
+              "miss": "quatre"
+            },
+            {
+              "t": "Douze.",
+              "reply": "errandNo",
+              "miss": "quatre"
+            }
+          ]
+        },
+        {
+          "line": "errand2",
+          "choices": [
+            {
+              "t": "À la boulangerie.",
+              "words": [
+                "boulang"
+              ],
+              "ok": true
+            },
+            {
+              "t": "À la gare.",
+              "reply": "errandPlace",
+              "miss": "boulang"
+            },
+            {
+              "t": "À l'auberge.",
+              "reply": "errandPlace",
+              "miss": "boulang"
+            }
+          ]
+        }
+      ],
+      "end": "errandGo"
+    },
+    "buyBread": {
+      "type": "build",
+      "line": "bakerAsk",
+      "goal": "Ask politely for the baguettes on Sacha's list, word by word.",
+      "tiles": [
+        "je",
+        "voudraisw",
+        "deux",
+        "quatre",
+        "une",
+        "baguettes",
+        "baguettew",
+        "svp"
+      ],
+      "rules": [
+        {
+          "re": "^je voudraisw deux baguettes svp$",
+          "reply": "bakerAnd",
+          "ex": [
+            "je",
+            "voudraisw",
+            "deux",
+            "baguettes",
+            "svp"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^je voudraisw deux baguettes$",
+          "reply": "bakerPlease",
+          "ex": [
+            "je",
+            "voudraisw",
+            "deux",
+            "baguettes"
+          ],
+          "miss": "svp"
+        },
+        {
+          "re": "^je voudraisw (quatre|une|deux) (baguettes|baguettew)( svp)?$",
+          "reply": "bakerMany",
+          "ex": [
+            "je",
+            "voudraisw",
+            "une",
+            "baguettew"
+          ],
+          "miss": "baguettes"
+        }
+      ],
+      "fallback": {
+        "reply": "bakerPardon",
+        "miss": "voudraisw"
+      }
+    },
+    "buyCroissants": {
+      "type": "build",
+      "line": "bakerAnd",
+      "goal": "Now the croissants on the list.",
+      "tiles": [
+        "quatre",
+        "deux",
+        "croissants",
+        "croissantw",
+        "et",
+        "svp"
+      ],
+      "rules": [
+        {
+          "re": "^(et )?quatre croissants( svp)?$",
+          "reply": "bakerSum",
+          "ex": [
+            "quatre",
+            "croissants",
+            "svp"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^(et )?deux croissants( svp)?$",
+          "reply": "bakerMany",
+          "ex": [
+            "deux",
+            "croissants"
+          ],
+          "miss": "croissants"
+        }
+      ],
+      "fallback": {
+        "reply": "bakerPardon",
+        "miss": "croissants"
+      }
+    },
+    "payBread": {
+      "type": "number",
+      "goal": "Hand over the price you hear.",
+      "line": "price",
+      "retry": "priceNo",
+      "done": "paid",
+      "min": 6,
+      "max": 12,
+      "charge": true
+    },
+    "buyMilk": {
+      "type": "build",
+      "line": "milkAsk",
+      "goal": "Ask politely for some milk.",
+      "tiles": [
+        "je",
+        "voudraisw",
+        "du",
+        "dela",
+        "des",
+        "lait",
+        "confiture",
+        "svp"
+      ],
+      "rules": [
+        {
+          "re": "^je voudraisw du lait svp$",
+          "reply": "milkYes",
+          "ex": [
+            "je",
+            "voudraisw",
+            "du",
+            "lait",
+            "svp"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^je voudraisw (dela|des) lait( svp)?$",
+          "reply": "milkArticle",
+          "ex": [
+            "je",
+            "voudraisw",
+            "dela",
+            "lait"
+          ],
+          "miss": "du"
+        },
+        {
+          "re": "^je voudraisw du lait$",
+          "reply": "forgot",
+          "ex": [
+            "je",
+            "voudraisw",
+            "du",
+            "lait"
+          ],
+          "miss": "svp"
+        },
+        {
+          "re": "^je voudraisw .*confiture",
+          "reply": "milkJam",
+          "ex": [
+            "je",
+            "voudraisw",
+            "dela",
+            "confiture"
+          ],
+          "miss": "du"
+        }
+      ],
+      "fallback": {
+        "reply": "pardon",
+        "miss": "voudraisw"
+      }
+    },
+    "payMilk": {
+      "type": "number",
+      "goal": "Hand over the price you hear.",
+      "line": "milkPrice",
+      "retry": "milkPriceNo",
+      "done": "milkPaid",
+      "min": 2,
+      "max": 5,
+      "charge": true
+    },
+    "unpack": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "unpack1",
+          "choices": [
+            {
+              "t": "Oui, j'ai du pain et du lait.",
+              "words": [
+                "jai",
+                "pain",
+                "dulait"
+              ],
+              "ok": true
+            },
+            {
+              "t": "Oui, je suis du pain et du lait.",
+              "reply": "unpackNo",
+              "miss": "jai"
+            },
+            {
+              "t": "Non, je n'ai rien.",
+              "reply": "unpackNone"
+            }
+          ]
+        }
+      ],
+      "end": "unpackEnd"
+    },
+    "till1": {
+      "type": "number",
+      "goal": "Ring up each amount you hear.",
+      "line": "tillAsk",
+      "retry": "tillNo",
+      "done": "tillDone",
+      "min": 11,
+      "max": 20,
+      "rounds": 3
+    },
+    "till2": {
+      "type": "number",
+      "goal": "Ring up each amount you hear.",
+      "line": "tillAsk",
+      "retry": "tillNo",
+      "done": "tillDone",
+      "min": 21,
+      "max": 69,
+      "rounds": 3
+    },
+    "till3": {
+      "type": "number",
+      "goal": "Ring up each amount you hear.",
+      "line": "tillAsk",
+      "retry": "tillNo",
+      "done": "tillDone",
+      "min": 70,
+      "max": 99,
+      "rounds": 3
+    },
+    "till": {
+      "type": "pool",
+      "of": [
+        "till1",
+        "till2",
+        "till3"
+      ]
+    },
+    "orderA": {
+      "type": "build",
+      "line": "orderA",
+      "goal": "Build the order you hear.",
+      "tiles": [
+        "une",
+        "un",
+        "deux",
+        "trois",
+        "tartew",
+        "croissants",
+        "croissantw",
+        "et"
+      ],
+      "practises": [
+        "une",
+        "croissants"
+      ],
+      "rules": [
+        {
+          "re": "^(une tartew et deux croissants|deux croissants et une tartew)$",
+          "reply": "orderRight",
+          "ex": [
+            "une",
+            "tartew",
+            "et",
+            "deux",
+            "croissants"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^(un tartew et deux croissants|deux croissants et un tartew)$",
+          "reply": "orderGender",
+          "ex": [
+            "un",
+            "tartew",
+            "et",
+            "deux",
+            "croissants"
+          ],
+          "miss": "une"
+        }
+      ],
+      "fallback": {
+        "reply": "orderNo",
+        "miss": "une"
+      }
+    },
+    "orderB": {
+      "type": "build",
+      "line": "orderB",
+      "goal": "Build the order you hear.",
+      "tiles": [
+        "un",
+        "une",
+        "trois",
+        "deux",
+        "painw",
+        "croissants",
+        "croissantw",
+        "et"
+      ],
+      "practises": [
+        "un",
+        "croissants"
+      ],
+      "rules": [
+        {
+          "re": "^(un painw et trois croissants|trois croissants et un painw)$",
+          "reply": "orderRight",
+          "ex": [
+            "un",
+            "painw",
+            "et",
+            "trois",
+            "croissants"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^(une painw et trois croissants|trois croissants et une painw)$",
+          "reply": "orderGender",
+          "ex": [
+            "une",
+            "painw",
+            "et",
+            "trois",
+            "croissants"
+          ],
+          "miss": "un"
+        }
+      ],
+      "fallback": {
+        "reply": "orderNo",
+        "miss": "un"
+      }
+    },
+    "orderC": {
+      "type": "build",
+      "line": "orderC",
+      "goal": "Build the order you hear.",
+      "tiles": [
+        "deux",
+        "trois",
+        "un",
+        "une",
+        "tartes",
+        "tartew",
+        "painw",
+        "et"
+      ],
+      "practises": [
+        "un"
+      ],
+      "rules": [
+        {
+          "re": "^(deux tartes et un painw|un painw et deux tartes)$",
+          "reply": "orderRight",
+          "ex": [
+            "deux",
+            "tartes",
+            "et",
+            "un",
+            "painw"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^(deux tartes et une painw|une painw et deux tartes)$",
+          "reply": "orderGender",
+          "ex": [
+            "deux",
+            "tartes",
+            "et",
+            "une",
+            "painw"
+          ],
+          "miss": "un"
+        }
+      ],
+      "fallback": {
+        "reply": "orderNo",
+        "miss": "un"
+      }
+    },
+    "orderD": {
+      "type": "build",
+      "line": "orderD",
+      "goal": "Build the order you hear.",
+      "tiles": [
+        "trois",
+        "deux",
+        "une",
+        "un",
+        "baguettes",
+        "baguettew",
+        "tartew",
+        "et"
+      ],
+      "practises": [
+        "une",
+        "baguettes"
+      ],
+      "rules": [
+        {
+          "re": "^(trois baguettes et une tartew|une tartew et trois baguettes)$",
+          "reply": "orderRight",
+          "ex": [
+            "trois",
+            "baguettes",
+            "et",
+            "une",
+            "tartew"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^(trois baguettes et un tartew|un tartew et trois baguettes)$",
+          "reply": "orderGender",
+          "ex": [
+            "trois",
+            "baguettes",
+            "et",
+            "un",
+            "tartew"
+          ],
+          "miss": "une"
+        }
+      ],
+      "fallback": {
+        "reply": "orderNo",
+        "miss": "une"
+      }
+    },
+    "orders": {
+      "type": "pool",
+      "of": [
+        "orderA",
+        "orderB",
+        "orderC",
+        "orderD"
+      ]
     }
   },
   "ui": {
@@ -307,14 +1244,21 @@
     "goal.ask": "Ask the café owner about the key to the inn.",
     "goal.key": "Find the key. Listen carefully to where it is.",
     "goal.inn": "Open the inn and look around.",
-    "goal.end": "First room restored. End of the demo.",
     "verb.enterCafe": "enter the café",
     "verb.door": "try the door",
     "verb.flowers": "look under the flowers",
     "verb.leave": "leave",
-    "verb.desk": "look at the desk"
+    "verb.desk": "look at the desk",
+    "goal.helper": "The first room is ready. Talk to Sacha about the kitchen.",
+    "goal.shop": "Do the shopping: the bakery and the café. Press R to hear the list.",
+    "goal.back": "Take the shopping back to Sacha at the inn.",
+    "goal.free": "Kitchen stocked: end of Level 1. Gaston and Nadia have more practice for you.",
+    "verb.kitchen": "open the kitchen door",
+    "verb.pantry": "look at the shelves"
   },
   "items": {
-    "key": "key"
+    "key": "key",
+    "bread": "bread",
+    "milk": "milk"
   }
 }

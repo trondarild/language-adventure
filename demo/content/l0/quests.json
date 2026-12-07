@@ -2,11 +2,59 @@
   "goals": [
     {
       "if": {
-        "not": {
-          "flag": "greeted"
-        }
+        "all": [
+          {
+            "not": {
+              "flag": "greeted"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
       },
       "text": "goal.greet"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "not": {
+              "has": "bag"
+            }
+          },
+          {
+            "not": {
+              "flag": "chiefMet"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
+      },
+      "text": "goal.chief"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "not": {
+              "has": "bag"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
+      },
+      "text": "goal.bag"
     }
   ],
   "interactions": {
@@ -29,9 +77,83 @@
         ]
       },
       {
+        "if": {
+          "all": [
+            {
+              "not": {
+                "has": "bag"
+              }
+            },
+            {
+              "not": {
+                "flag": "coffee"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "goBag"
+          }
+        ]
+      },
+      {
         "do": [
           {
             "say": "goCafe"
+          }
+        ]
+      }
+    ],
+    "chief": [
+      {
+        "if": {
+          "not": {
+            "flag": "greeted"
+          }
+        },
+        "do": [
+          {
+            "say": "chiefHello"
+          }
+        ]
+      },
+      {
+        "if": {
+          "has": "bag"
+        },
+        "do": [
+          {
+            "say": "chiefBye"
+          }
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "flag": "chiefMet"
+          }
+        },
+        "do": [
+          {
+            "run": "askName",
+            "then": [
+              {
+                "set": "chiefMet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "run": "locker",
+            "then": [
+              {
+                "give": "bag"
+              }
+            ]
           }
         ]
       }

@@ -72,17 +72,13 @@ function checkReferences({ game, pack, scenes, quests }) {
   for (const [, id] of code.matchAll(/'((?:ui|verb)\.\w+)'/g)) need(pack.ui, id, 'interface text', 'engine code');
 }
 
-/* every ordering of every subset of the tiles */
-function* sentences(tiles, prefix = []) {
-  if (prefix.length) yield prefix.join(' ');
-  for (const t of tiles) if (!prefix.includes(t)) yield* sentences(tiles, [...prefix, t]);
-}
-
+/* Each sentence rule carries an example ("ex": tile ids) that must reach it. */
 function checkExchanges({ pack }) {
   for (const [id, ex] of Object.entries(pack.exchanges)) {
     const w = `exchange ${id}`;
     const line = x => { if (!pack.lines[x]) fail(`${w}: unknown line "${x}"`); };
     const phrase = x => { if (x && !pack.phrases[x]) fail(`${w}: unknown phrase "${x}"`); };
+    (ex.practises || []).forEach(phrase);
     if (ex.type === 'choice') {
       line(ex.end);
       ex.turns.forEach((turn, i) => {
@@ -90,22 +86,29 @@ function checkExchanges({ pack }) {
         if (!turn.choices.some(c => c.ok)) fail(`${w}: turn ${i} has no correct choice`);
         turn.choices.forEach(c => { if (!c.ok) line(c.reply); phrase(c.miss); (c.words || []).forEach(phrase); });
       });
-      continue;
-    }
-    if (ex.type !== 'build') { fail(`${w}: unknown type`); continue; }
-    line(ex.line);
-    ex.tiles.forEach(phrase);
-    const all = [...ex.rules, ex.fallback];
-    all.forEach(r => { line(r.reply); phrase(r.miss); });
-    if (ex.tiles.length > 9) { warnings.push(`${w}: more than 9 tiles, rules not exhaustively checked`); continue; }
-    const res = ex.rules.map(r => new RegExp(r.re)), hit = new Set();
-    for (const s of sentences(ex.tiles)) {
-      const i = res.findIndex(r => r.test(s));
-      if (i >= 0) hit.add(i);
-      if (hit.size === res.length) break;
-    }
-    ex.rules.forEach((r, i) => { if (!hit.has(i)) fail(`${w}: rule ${i} can never match`); });
-    if (!ex.rules.some((r, i) => r.ok && hit.has(i))) fail(`${w}: cannot be passed`);
+    } else if (ex.type === 'build') {
+      line(ex.line);
+      ex.tiles.forEach(phrase);
+      [...ex.rules, ex.fallback].forEach(r => { line(r.reply); phrase(r.miss); });
+      const res = ex.rules.map(r => new RegExp(r.re));
+      ex.rules.forEach((r, i) => {
+        const s = r.ex;
+        if (!s || !s.every(t => ex.tiles.includes(t)) || new Set(s).size !== s.length) return fail(`${w}: rule ${i} needs an example built from distinct tiles of this exchange`);
+        if (res.findIndex(x => x.test(s.join(' '))) !== i) fail(`${w}: the example for rule ${i} does not reach it`);
+      });
+      if (!ex.rules.some(r => r.ok)) fail(`${w}: cannot be passed`);
+    } else if (ex.type === 'number') {
+      for (const k of ['line', 'retry']) {
+        line(ex[k]);
+        if (pack.lines[ex[k]] && !pack.lines[ex[k]].t.includes('{n}')) fail(`${w}: "${k}" line lacks {n}`);
+      }
+      line(ex.done);
+      if (!(ex.min >= 0 && ex.max >= ex.min)) fail(`${w}: bad number range`);
+      for (let n = ex.min; n <= ex.max; n++) if (!pack.numbers?.[n]) fail(`${w}: no words for number ${n}`);
+      if (ex.charge && (ex.rounds || 1) !== 1) fail(`${w}: a charged exchange has one round`);
+    } else if (ex.type === 'pool') {
+      ex.of.forEach(x => { if (!pack.exchanges[x] || pack.exchanges[x].type === 'pool') fail(`${w}: bad member "${x}"`); });
+    } else fail(`${w}: unknown type`);
   }
 }
 
@@ -146,7 +149,13 @@ function checkWalking({ game, scenes, quests }) {
 }
 
 /* explore every state of (scene, flags, items, coins) the player can produce */
-function checkCompletion({ game, scenes, quests }) {
+function checkCompletion({ game, pack, scenes, quests }) {
+  /* the most an exchange can cost */
+  const cost = id => {
+    const ex = pack.exchanges[id];
+    if (ex.type === 'pool') return Math.max(...ex.of.map(cost));
+    return ex.charge ? ex.max : 0;
+  };
   const key = s => JSON.stringify([s.scene, Object.keys(s.flags).sort(), Object.entries(s.items).sort(), s.coins]);
   const copy = s => ({ scene: s.scene, coins: s.coins, flags: { ...s.flags }, items: { ...s.items } });
 
@@ -155,7 +164,11 @@ function checkCompletion({ game, scenes, quests }) {
     let states = [s];
     for (const a of list || []) {
       states = states.flatMap(st => {
-        if (a.run) return [...run(a.then, copy(st)), ...run(a.else, copy(st))];
+        if (a.run) {
+          const paid = copy(st);
+          if (cost(a.run)) Rules.apply({ pay: cost(a.run) }, paid);
+          return [...run(a.then, paid), ...run(a.else, copy(st))];
+        }
         const n = copy(st);
         if (a.go) n.scene = a.go;
         else Rules.apply(a, n);

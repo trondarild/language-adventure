@@ -66,6 +66,12 @@
         "sprite": "helper",
         "x": 720,
         "y": 480
+      },
+      {
+        "id": "chief",
+        "sprite": "chief",
+        "x": 1000,
+        "y": 320
       }
     ],
     "spots": [],
@@ -78,7 +84,21 @@
           520
         ],
         "if": {
-          "flag": "greeted"
+          "any": [
+            {
+              "all": [
+                {
+                  "flag": "greeted"
+                },
+                {
+                  "has": "bag"
+                }
+              ]
+            },
+            {
+              "flag": "coffee"
+            }
+          ]
         },
         "blocked": [
           {
