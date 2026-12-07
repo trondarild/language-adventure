@@ -62,6 +62,7 @@ const Lang = {
     if (passed) {
       this.history = [...this.history, this.slips === 0].slice(-4);
       if (!this.slips) Journal.resolve(ex.practises || []);
+      Journal.meet(Journal.teaches(ex));
     }
     return passed;
   },

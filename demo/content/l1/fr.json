@@ -367,9 +367,9 @@
       ]
     },
     "gotKey": {
-      "who": "helper",
-      "t": "Bravo ! Tu as la clé.",
-      "en": "Well done! You have the key."
+      "who": "hero",
+      "t": "Voilà ! J'ai la clé.",
+      "en": "There! I have the key."
     },
     "nothing": {
       "who": "hero",

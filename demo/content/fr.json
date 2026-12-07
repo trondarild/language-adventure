@@ -38,7 +38,7 @@
     "ui.goal": "Goal: ",
     "ui.notebook": "Notebook",
     "ui.needs": "Needs",
-    "ui.toFind": "{n} still to find",
+    "ui.toFind": "{n} still to come in the story",
     "ui.noNeeds": "Nothing needs attention.",
     "ui.tripped": "This one tripped you up. Try it again.",
     "ui.replay": "▶ R · hear again",

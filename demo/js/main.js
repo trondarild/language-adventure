@@ -22,6 +22,7 @@ const App = {
     if (data && this.content.scenes[data.place?.scene]) {
       Object.assign(Quest.state, data.state);
       Journal.load(data.journal);
+      if (Rules.test(game.complete, Quest.state)) Journal.meet([...Journal.core()]);
       Lang.support = data.support || 'full';
       Hud.pickedVoice = data.voice || null;
       TTS.choose(Hud.pickedVoice);

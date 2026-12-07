@@ -65,7 +65,12 @@
         "id": "helper",
         "sprite": "helper",
         "x": 720,
-        "y": 480
+        "y": 480,
+        "if": {
+          "not": {
+            "flag": "coffee"
+          }
+        }
       },
       {
         "id": "chief",

@@ -128,6 +128,11 @@ try {
       const sorted = o => JSON.stringify(Object.entries(o).sort());
       if (want.items && sorted(want.items) !== sorted(got.items)) bad.push(`items are ${JSON.stringify(got.items)}`);
       if (want.support && want.support !== Lang.support) bad.push(`support is ${Lang.support}`);
+      if (want.journalComplete) {
+        const left = [...Journal.core()].filter(p => !Journal.seen.has(p));
+        if (left.length) bad.push(`journal still lacks ${left.join()}`);
+      }
+      for (const c of want.absent || []) if (App.world().npcs.some(n => n.id === c)) bad.push(`${c} should not be here`);
       if (want.coinsAsMarked && got.coins !== marked) bad.push(`coins are ${got.coins}, were ${marked}`);
       if ('coins' in want && want.coins !== got.coins) bad.push(`coins are ${got.coins}`);
       for (const p of want.journal || []) if (!got.journal.includes(p)) bad.push(`journal lacks ${p}`);
