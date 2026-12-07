@@ -1,0 +1,57 @@
+{
+  "lang": "fr-FR",
+  "voices": [
+    "Thomas",
+    "Audrey",
+    "Aurélie",
+    "Marie",
+    "Google français",
+    "Microsoft Denise",
+    "Microsoft Henri",
+    "Jacques",
+    "Amélie"
+  ],
+  "avoidVoices": [
+    "Eddy",
+    "Flo",
+    "Grandma",
+    "Grandpa",
+    "Reed",
+    "Rocko",
+    "Sandy",
+    "Shelley"
+  ],
+  "names": {
+    "helper": "Sacha",
+    "owner": "Gaston",
+    "hero": "Alex"
+  },
+  "ui": {
+    "ui.continue": "Continue (Enter)",
+    "ui.showText": "show text",
+    "ui.translate": "translate",
+    "ui.leave": "Leave",
+    "ui.sayIt": "Say it",
+    "ui.clear": "Clear",
+    "ui.goal": "Goal: ",
+    "ui.notebook": "Notebook",
+    "ui.needs": "Needs",
+    "ui.toFind": "{n} still to find",
+    "ui.noNeeds": "Nothing needs attention.",
+    "ui.tripped": "This one tripped you up. Try it again.",
+    "ui.replay": "▶ R · hear again",
+    "ui.journal": "J · journal",
+    "ui.reset": "restart",
+    "ui.resetAsk": "Erase your progress and start again?",
+    "ui.saveDropped": "The saved game was from an incompatible version. Starting again.",
+    "ui.supportTitle": "Support level",
+    "ui.voiceTitle": "Voice",
+    "ui.noVoice": "no French voice",
+    "ui.supportFull": "support: full",
+    "ui.supportReduced": "support: reduced",
+    "ui.supportMinimal": "support: minimal",
+    "ui.coins": "{n} €",
+    "verb.talk": "talk",
+    "title": "Language adventure"
+  }
+}

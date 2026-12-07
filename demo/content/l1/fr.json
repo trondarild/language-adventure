@@ -1,0 +1,320 @@
+{
+  "situations": {
+    "cafe": "Au café",
+    "find": "Trouver un objet",
+    "home": "À l'auberge"
+  },
+  "phrases": {
+    "voudrais": {
+      "t": "je voudrais",
+      "en": "I would like",
+      "sit": "cafe",
+      "need": "Gaston waits for a full request, not just the name of a thing."
+    },
+    "cafe": {
+      "t": "un café",
+      "en": "a coffee",
+      "sit": "cafe",
+      "need": "Gaston is still waiting to hear what you came for."
+    },
+    "the": {
+      "t": "un thé",
+      "en": "a tea",
+      "sit": "cafe"
+    },
+    "croissant": {
+      "t": "un croissant",
+      "en": "a croissant",
+      "sit": "cafe"
+    },
+    "baguette": {
+      "t": "une baguette",
+      "en": "a baguette",
+      "sit": "cafe"
+    },
+    "svp": {
+      "t": "s'il vous plaît",
+      "en": "please",
+      "sit": "cafe",
+      "need": "Gaston notices when a request has no please."
+    },
+    "ou": {
+      "t": "où",
+      "en": "where",
+      "sit": "find",
+      "need": "To find something, start by asking where it is."
+    },
+    "est": {
+      "t": "est",
+      "en": "is",
+      "sit": "find"
+    },
+    "cle": {
+      "t": "la clé",
+      "en": "the key",
+      "sit": "find"
+    },
+    "auberge": {
+      "t": "de l'auberge",
+      "en": "of the inn",
+      "sit": "find"
+    },
+    "jesuis": {
+      "t": "je suis",
+      "en": "I am",
+      "sit": "find"
+    },
+    "lecafe": {
+      "t": "le café",
+      "en": "the coffee",
+      "sit": "find"
+    },
+    "sous": {
+      "t": "sous",
+      "en": "under",
+      "sit": "find",
+      "need": "Listen for where exactly the key is."
+    },
+    "fleurs": {
+      "t": "les fleurs",
+      "en": "the flowers",
+      "sit": "find"
+    },
+    "entre": {
+      "t": "entre",
+      "en": "between",
+      "sit": "find",
+      "need": "The key is between two places. Listen again."
+    },
+    "boulang": {
+      "t": "la boulangerie",
+      "en": "the bakery",
+      "sit": "find"
+    },
+    "lauberge": {
+      "t": "l'auberge",
+      "en": "the inn",
+      "sit": "home"
+    },
+    "nettoie": {
+      "t": "On nettoie ?",
+      "en": "Shall we clean?",
+      "sit": "home"
+    },
+    "onyva": {
+      "t": "On y va !",
+      "en": "Let's go!",
+      "sit": "home"
+    }
+  },
+  "lines": {
+    "welcome": {
+      "who": "owner",
+      "t": "Bonjour ! Vous désirez ?",
+      "en": "Hello! What would you like?",
+      "words": [
+        "bonjour"
+      ]
+    },
+    "pardon": {
+      "who": "owner",
+      "t": "Pardon ?",
+      "en": "Sorry?"
+    },
+    "served": {
+      "who": "owner",
+      "t": "Voilà, un café. Deux euros.",
+      "en": "Here's a coffee. Two euros."
+    },
+    "forgot": {
+      "who": "owner",
+      "t": "Un café… Vous oubliez quelque chose ?",
+      "en": "A coffee… Aren't you forgetting something?"
+    },
+    "tea": {
+      "who": "owner",
+      "t": "Un thé ? D'accord. Mais ici, on boit du café !",
+      "en": "A tea? All right. But here we drink coffee!"
+    },
+    "crois": {
+      "who": "owner",
+      "t": "Un croissant ? Voilà. Et à boire ?",
+      "en": "A croissant? Here you are. And to drink?"
+    },
+    "bread": {
+      "who": "owner",
+      "t": "Une baguette ? Ici, c'est un café !",
+      "en": "A baguette? This is a café!"
+    },
+    "you": {
+      "who": "owner",
+      "t": "Vous êtes de la famille ! Vous voulez demander quelque chose ?",
+      "en": "You're family! Is there something you want to ask?"
+    },
+    "keyAt": {
+      "who": "owner",
+      "t": "La clé ? Elle est sous les fleurs, entre la boulangerie et l'auberge.",
+      "en": "The key? It's under the flowers, between the bakery and the inn.",
+      "words": [
+        "sous",
+        "fleurs",
+        "entre",
+        "boulang",
+        "lauberge"
+      ]
+    },
+    "gotKey": {
+      "who": "helper",
+      "t": "Bravo ! Tu as la clé.",
+      "en": "Well done! You have the key."
+    },
+    "nothing": {
+      "who": "hero",
+      "t": "Il n'y a rien ici.",
+      "en": "There's nothing here."
+    },
+    "flowers": {
+      "who": "hero",
+      "t": "Des fleurs.",
+      "en": "Flowers."
+    },
+    "locked": {
+      "who": "hero",
+      "t": "C'est fermé.",
+      "en": "It's locked."
+    },
+    "cleanQ": {
+      "who": "helper",
+      "t": "Quelle poussière ! On nettoie ?",
+      "en": "What a lot of dust! Shall we clean?",
+      "words": [
+        "nettoie"
+      ]
+    },
+    "later": {
+      "who": "helper",
+      "t": "Plus tard ? Le festival arrive ! On nettoie ?",
+      "en": "Later? The festival is coming! Shall we clean?"
+    },
+    "done": {
+      "who": "helper",
+      "t": "Voilà ! La première salle est prête.",
+      "en": "There! The first room is ready."
+    },
+    "chat": {
+      "who": "owner",
+      "t": "Bonne journée !",
+      "en": "Have a nice day!"
+    }
+  },
+  "exchanges": {
+    "order": {
+      "type": "build",
+      "line": "welcome",
+      "goal": "Order a coffee, politely.",
+      "tiles": [
+        "svp",
+        "cafe",
+        "croissant",
+        "bonjour",
+        "the",
+        "voudrais",
+        "baguette",
+        "merci"
+      ],
+      "rules": [
+        {
+          "re": "^(bonjour )?voudrais cafe svp( merci)?$",
+          "reply": "served",
+          "ok": true
+        },
+        {
+          "re": "^(bonjour )?voudrais cafe( merci)?$",
+          "reply": "forgot",
+          "miss": "svp"
+        },
+        {
+          "re": "^(bonjour )?voudrais the( svp)?( merci)?$",
+          "reply": "tea",
+          "miss": "cafe"
+        },
+        {
+          "re": "^(bonjour )?voudrais croissant( svp)?( merci)?$",
+          "reply": "crois",
+          "miss": "cafe"
+        },
+        {
+          "re": "^(bonjour )?voudrais baguette( svp)?( merci)?$",
+          "reply": "bread",
+          "miss": "cafe"
+        }
+      ],
+      "fallback": {
+        "reply": "pardon",
+        "miss": "voudrais"
+      }
+    },
+    "askKey": {
+      "type": "build",
+      "line": "you",
+      "goal": "Ask where the key to the inn is.",
+      "tiles": [
+        "cle",
+        "jesuis",
+        "auberge",
+        "est",
+        "lecafe",
+        "svp",
+        "ou"
+      ],
+      "rules": [
+        {
+          "re": "^ou est cle( auberge)?( svp)?$",
+          "reply": "keyAt",
+          "ok": true
+        }
+      ],
+      "fallback": {
+        "reply": "pardon",
+        "miss": "ou"
+      }
+    },
+    "clean": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "cleanQ",
+          "choices": [
+            {
+              "t": "Oui, on y va !",
+              "words": [
+                "onyva"
+              ],
+              "ok": true
+            },
+            {
+              "t": "Non, plus tard.",
+              "reply": "later"
+            }
+          ]
+        }
+      ],
+      "end": "done"
+    }
+  },
+  "ui": {
+    "goal.coffee": "Follow the path east to the square and order a coffee at the café.",
+    "goal.ask": "Ask the café owner about the key to the inn.",
+    "goal.key": "Find the key. Listen carefully to where it is.",
+    "goal.inn": "Open the inn and look around.",
+    "goal.end": "First room restored. End of the demo.",
+    "verb.enterCafe": "enter the café",
+    "verb.door": "try the door",
+    "verb.flowers": "look under the flowers",
+    "verb.leave": "leave",
+    "verb.desk": "look at the desk"
+  },
+  "items": {
+    "key": "key"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "saveVersion": 1,
+  "lang": "fr",
+  "levels": [
+    "l0",
+    "l1"
+  ],
+  "art": {
+    "width": 1376,
+    "height": 768
+  },
+  "hero": {
+    "front": "hero_front",
+    "back": "hero_back",
+    "side": "hero_side"
+  },
+  "start": {
+    "scene": "station",
+    "coins": 10,
+    "items": {}
+  },
+  "complete": {
+    "flag": "restored"
+  }
+}

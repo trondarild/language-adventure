@@ -1,0 +1,17 @@
+[
+  {"expect": {"scene": "station", "coins": 10}},
+  {"shot": "station"},
+  {"exit": "right"},
+  {"continue": true},
+  {"expect": {"scene": "station"}},
+  {"talk": "helper"},
+  {"choose": 1},
+  {"choose": 0},
+  {"choose": 0},
+  {"continue": true},
+  {"expect": {"flags": ["greeted"], "journal": ["appelle", "merci"]}},
+  {"reload": true},
+  {"expect": {"scene": "station", "flags": ["greeted"], "journal": ["appelle", "merci"]}},
+  {"exit": "right"},
+  {"expect": {"scene": "square"}}
+]

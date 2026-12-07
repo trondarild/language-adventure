@@ -1,0 +1,372 @@
+{
+  "goals": [
+    {
+      "if": {
+        "not": {
+          "flag": "coffee"
+        }
+      },
+      "text": "goal.coffee"
+    },
+    {
+      "if": {
+        "not": {
+          "flag": "asked"
+        }
+      },
+      "text": "goal.ask"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "not": {
+              "has": "key"
+            }
+          },
+          {
+            "not": {
+              "flag": "restored"
+            }
+          }
+        ]
+      },
+      "text": "goal.key"
+    },
+    {
+      "if": {
+        "not": {
+          "flag": "restored"
+        }
+      },
+      "text": "goal.inn"
+    },
+    {
+      "if": {
+        "flag": "restored"
+      },
+      "text": "goal.end"
+    }
+  ],
+  "replay": [
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "asked"
+          },
+          {
+            "not": {
+              "has": "key"
+            }
+          },
+          {
+            "not": {
+              "flag": "restored"
+            }
+          }
+        ]
+      },
+      "line": "keyAt"
+    }
+  ],
+  "interactions": {
+    "owner": [
+      {
+        "if": {
+          "not": {
+            "flag": "coffee"
+          }
+        },
+        "do": [
+          {
+            "run": "order",
+            "then": [
+              {
+                "set": "coffee"
+              },
+              {
+                "pay": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "flag": "asked"
+          }
+        },
+        "do": [
+          {
+            "run": "askKey",
+            "then": [
+              {
+                "set": "asked"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "has": "key"
+        },
+        "do": [
+          {
+            "say": "chat"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": "keyAt"
+          }
+        ]
+      }
+    ],
+    "cafeDoor": [
+      {
+        "do": [
+          {
+            "go": "cafe"
+          }
+        ]
+      }
+    ],
+    "cafeExit": [
+      {
+        "do": [
+          {
+            "go": "square",
+            "at": [
+              420,
+              410
+            ]
+          }
+        ]
+      }
+    ],
+    "innExit": [
+      {
+        "do": [
+          {
+            "go": "square",
+            "at": [
+              1060,
+              420
+            ]
+          }
+        ]
+      }
+    ],
+    "bakeryDoor": [
+      {
+        "do": [
+          {
+            "say": "locked"
+          }
+        ]
+      }
+    ],
+    "innDoor": [
+      {
+        "if": {
+          "has": "key"
+        },
+        "do": [
+          {
+            "go": "inn"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": "locked"
+          }
+        ]
+      }
+    ],
+    "flowersA": [
+      {
+        "if": {
+          "any": [
+            {
+              "not": {
+                "flag": "asked"
+              }
+            },
+            {
+              "has": "key"
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "flowers"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "journalMiss": "entre"
+          },
+          {
+            "say": "nothing"
+          }
+        ]
+      }
+    ],
+    "flowersB": [
+      {
+        "if": {
+          "any": [
+            {
+              "not": {
+                "flag": "asked"
+              }
+            },
+            {
+              "has": "key"
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "flowers"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "journalMiss": "entre"
+          },
+          {
+            "say": "nothing"
+          }
+        ]
+      }
+    ],
+    "flowersD": [
+      {
+        "if": {
+          "any": [
+            {
+              "not": {
+                "flag": "asked"
+              }
+            },
+            {
+              "has": "key"
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "flowers"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "journalMiss": "entre"
+          },
+          {
+            "say": "nothing"
+          }
+        ]
+      }
+    ],
+    "flowersC": [
+      {
+        "if": {
+          "any": [
+            {
+              "not": {
+                "flag": "asked"
+              }
+            },
+            {
+              "has": "key"
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "flowers"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "give": "key"
+          },
+          {
+            "journalResolve": [
+              "entre",
+              "sous"
+            ]
+          },
+          {
+            "say": "gotKey"
+          }
+        ]
+      }
+    ],
+    "desk": [
+      {
+        "if": {
+          "flag": "restored"
+        },
+        "do": [
+          {
+            "say": "done"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "run": "clean",
+            "then": [
+              {
+                "set": "restored"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "helperInn": [
+      {
+        "if": {
+          "flag": "restored"
+        },
+        "do": [
+          {
+            "say": "done"
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "run": "clean",
+            "then": [
+              {
+                "set": "restored"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

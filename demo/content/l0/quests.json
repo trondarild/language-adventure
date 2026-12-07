@@ -1,0 +1,40 @@
+{
+  "goals": [
+    {
+      "if": {
+        "not": {
+          "flag": "greeted"
+        }
+      },
+      "text": "goal.greet"
+    }
+  ],
+  "interactions": {
+    "helper": [
+      {
+        "if": {
+          "not": {
+            "flag": "greeted"
+          }
+        },
+        "do": [
+          {
+            "run": "greet",
+            "then": [
+              {
+                "set": "greeted"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "do": [
+          {
+            "say": "goCafe"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: tile bank and journal (café)</title>
+<style>
+  :root { --ink:#2b2118; --paper:#f1e6c8; --edge:#8a6b3f; --accent:#b8402e; --ok:#3f7d3a; --panel:#e4d4a8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#1d1a16; color:var(--ink); font-family:"Courier New", monospace; font-size:15px; }
+  header { padding:10px 16px; color:#d9c9a0; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; font-weight:bold; }
+  header label { font-size:13px; }
+  select { font-family:inherit; }
+  main { display:grid; grid-template-columns: minmax(380px, 1fr) minmax(320px, 420px); gap:16px; padding:0 16px 24px; max-width:1100px; margin:0 auto; }
+  @media (max-width:820px){ main { grid-template-columns:1fr; } }
+  .box { background:var(--paper); border:4px solid var(--edge); box-shadow:0 0 0 3px #3b2c18, 4px 4px 0 3px #000; padding:12px; }
+  .box h2 { margin:0 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:1px; color:var(--edge); }
+
+  /* world strip */
+  .world { height:120px; background:
+      repeating-linear-gradient(90deg, #6b8f4a 0 32px, #628443 32px 64px);
+      border:4px solid var(--edge); position:relative; margin-bottom:12px; image-rendering:pixelated; }
+  .floor { position:absolute; left:0; right:0; bottom:0; height:44px; background:repeating-linear-gradient(90deg,#b99a64 0 32px,#ad8f5b 32px 64px); }
+  .counter { position:absolute; left:90px; bottom:30px; width:180px; height:28px; background:#7a5230; border:3px solid #4a311a; }
+  .sprite { position:absolute; width:24px; height:32px; bottom:52px; }
+  .sprite::before { content:""; position:absolute; left:4px; top:0; width:16px; height:14px; background:#f0c9a0; border:2px solid #000; }
+  .sprite::after { content:""; position:absolute; left:2px; top:14px; width:20px; height:18px; border:2px solid #000; }
+  .npc { left:150px; } .npc::after { background:#c9ccd4; }
+  .me { left:330px; bottom:20px; } .me::after { background:#3a6ea5; }
+  .sign { position:absolute; right:10px; top:8px; font-size:12px; background:#4a311a; color:#f1e6c8; padding:2px 8px; border:2px solid #000; }
+
+  .dialogue { background:#fff8e2; border:3px solid var(--edge); padding:10px; margin-bottom:12px; min-height:58px; }
+  .dialogue .who { font-weight:bold; color:var(--accent); }
+  .dialogue .en { color:#6b5a3e; font-size:13px; margin-top:4px; }
+  .goal { font-size:13px; margin-bottom:10px; }
+  .goal b { color:var(--accent); }
+
+  .slot { min-height:50px; border:3px dashed var(--edge); background:#fffdf3; padding:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; }
+  .slot .hint { color:#9a8a68; }
+  .bank { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .tile { font-family:inherit; font-size:15px; padding:6px 10px; background:var(--panel); border:3px solid var(--edge); border-bottom-width:5px; cursor:pointer; color:var(--ink); text-align:left; }
+  .tile:hover { background:#ecdcae; }
+  .tile.used { opacity:.35; pointer-events:none; }
+  .tile small { display:block; color:#6b5a3e; font-size:11px; }
+  .tile.in { background:#fff; }
+  .support-reduced .tile small, .support-minimal .tile small { display:none; }
+  .support-reduced .tile:hover small { display:block; position:absolute; }
+  .actions { display:flex; gap:8px; }
+  button.act { font-family:inherit; font-size:14px; padding:6px 14px; border:3px solid #000; background:var(--accent); color:#fff; cursor:pointer; }
+  button.act.sec { background:#8a8a8a; }
+  .result { margin-top:10px; font-size:13px; min-height:34px; }
+  .result.ok { color:var(--ok); }
+
+  /* journal */
+  .tabs { display:flex; gap:4px; margin-bottom:10px; }
+  .tabs button { flex:1; font-family:inherit; font-size:12px; padding:6px 4px; border:3px solid var(--edge); background:var(--panel); cursor:pointer; }
+  .tabs button.on { background:#fff; border-bottom-color:#fff; font-weight:bold; }
+  .j-note { font-size:12px; color:#6b5a3e; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:5px 4px; border-bottom:1px solid #c9b784; text-align:left; font-size:14px; }
+  th { font-size:11px; text-transform:uppercase; color:var(--edge); }
+  .say { cursor:pointer; border:2px solid var(--edge); background:var(--panel); font-family:inherit; font-size:12px; padding:1px 6px; }
+  .dots { letter-spacing:2px; color:var(--accent); }
+  .group { margin-bottom:12px; }
+  .group h3 { margin:0 0 4px; font-size:13px; background:var(--edge); color:#f1e6c8; padding:3px 8px; }
+  .locked { color:#a89868; font-style:italic; }
+  .need { background:#fff8e2; border:3px solid var(--edge); padding:8px; margin-bottom:8px; font-size:13px; }
+  .need b { color:var(--accent); }
+  .new { animation: flash 1.2s; }
+  @keyframes flash { from { background:#ffe28a; } to { background:transparent; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>MOCKUP — tile bank + journal (Au café)</h1>
+  <label>Support level
+    <select id="support">
+      <option value="full">full (translations shown)</option>
+      <option value="reduced">reduced (on hover)</option>
+      <option value="minimal">minimal (none)</option>
+    </select>
+  </label>
+  <span style="font-size:12px;color:#a89868">Static mockup. Not the real engine; the journal data here is hard-coded.</span>
+</header>
+
+<main id="app" class="support-full">
+  <section>
+    <div class="world">
+      <div class="sign">LE ZINC</div>
+      <div class="floor"></div>
+      <div class="counter"></div>
+      <div class="sprite npc" title="Marcel"></div>
+      <div class="sprite me" title="You"></div>
+    </div>
+
+    <div class="box">
+      <div class="dialogue">
+        <div><span class="who">Marcel :</span> <span id="npcLine">Bonjour ! Vous désirez ?</span></div>
+        <div class="en" id="npcEn">Hello! What would you like?</div>
+      </div>
+      <div class="goal">Goal: <b>order a coffee</b>. Build your sentence from the tiles.</div>
+      <div class="slot" id="slot"><span class="hint">tap tiles to build a sentence</span></div>
+      <div class="bank" id="bank"></div>
+      <div class="actions">
+        <button class="act" id="say">Say it</button>
+        <button class="act sec" id="undo">Undo</button>
+        <button class="act sec" id="clear">Clear</button>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+
+  <aside class="box">
+    <h2>Journal</h2>
+    <div class="tabs" id="tabs">
+      <button data-v="a" class="on">A · List</button>
+      <button data-v="b">B · Notebook</button>
+      <button data-v="c">C · Needs</button>
+    </div>
+    <div id="journal"></div>
+  </aside>
+</main>
+
+<script>
+/* ---------- data (in the real game this lives in content files) ---------- */
+const TILES = [
+  { id:'bonjour', fr:'Bonjour',            en:'Hello' },
+  { id:'voudrais',fr:'je voudrais',        en:'I would like' },
+  { id:'cafe',    fr:'un café',            en:'a coffee' },
+  { id:'croissant',fr:'un croissant',      en:'a croissant' },
+  { id:'the',     fr:'un thé',             en:'a tea' },
+  { id:'baguette',fr:'une baguette',       en:'a baguette' },
+  { id:'svp',     fr:"s'il vous plaît",    en:'please' },
+  { id:'merci',   fr:'merci',              en:'thank you' },
+];
+
+/* journal: situation, seen (times met), missed (times it caused a failed exchange) */
+const J = {
+  bonjour:   { sit:'Au café', seen:3, missed:0 },
+  merci:     { sit:'Au café', seen:2, missed:0 },
+  voudrais:  { sit:'Au café', seen:0, missed:0 },
+  cafe:      { sit:'Au café', seen:0, missed:0 },
+  croissant: { sit:'Au café', seen:0, missed:0 },
+  the:       { sit:'Au café', seen:0, missed:0 },
+  svp:       { sit:'Au café', seen:0, missed:1 },
+  baguette:  { sit:'À la boulangerie', seen:0, missed:0 },
+};
+const LOCKED = [
+  { sit:'Les directions', n:5 },
+  { sit:'À la boulangerie', extra:true },
+];
+let view = 'a', built = [], lastNew = new Set();
+
+const $ = s => document.querySelector(s);
+const tile = id => TILES.find(t => t.id === id);
+
+function speak(t){ try { const u = new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=.85;
+  const v = speechSynthesis.getVoices().find(v=>v.lang.startsWith('fr')); if(v) u.voice=v; speechSynthesis.cancel(); setTimeout(()=>speechSynthesis.speak(u),50);} catch(e){} }
+
+/* ---------- tile bank ---------- */
+function renderBank(){
+  $('#bank').innerHTML = '';
+  TILES.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tile' + (built.includes(t.id) ? ' used' : '');
+    b.innerHTML = t.fr + '<small>' + t.en + '</small>';
+    b.onclick = () => { built.push(t.id); renderBank(); renderSlot(); };
+    $('#bank').appendChild(b);
+  });
+}
+function renderSlot(){
+  const s = $('#slot'); s.innerHTML = '';
+  if (!built.length) { s.innerHTML = '<span class="hint">tap tiles to build a sentence</span>'; return; }
+  built.forEach(id => { const d = document.createElement('span'); d.className='tile in'; d.textContent = tile(id).fr; s.appendChild(d); });
+}
+
+/* ---------- exchange outcome (the world reacts to what was built) ---------- */
+function evaluate(){
+  const ids = built, has = x => ids.includes(x);
+  const sentence = ids.map(i => tile(i).fr).join(' ');
+  const item = ['cafe','croissant','the','baguette'].find(has);
+  let line, en, cls = '', res;
+  lastNew = new Set();
+  if (!has('voudrais') || !item) {
+    line = 'Pardon ?'; en = "Sorry? (Marcel didn't understand. Try again.)";
+    res = 'No order was made. Nothing is lost; the line is just repeated.';
+    if (!has('voudrais')) J.voudrais.missed++;
+  } else if (item === 'baguette') {
+    line = "Une baguette ? Ici, c'est un café !"; en = "A baguette? This is a café!";
+    res = 'Grammatical, but the wrong place: the bakery is down the street.';
+  } else if (item !== 'cafe') {
+    line = item === 'the' ? 'Voilà votre thé.' : 'Voilà votre croissant.';
+    en = item === 'the' ? 'Here is your tea.' : 'Here is your croissant.';
+    res = 'You got ' + tile(item).en + '. The goal was a coffee, so Marcel will ask again.';
+  } else if (!has('svp')) {
+    line = 'Voilà. Vous oubliez quelque chose…'; en = 'Here you are. You are forgetting something…';
+    res = 'Coffee served, but Marcel waits for a polite word. (Counts as a near miss.)'; J.svp.missed++;
+  } else {
+    line = 'Voilà, un café. Deux euros.'; en = 'Here is a coffee. Two euros.';
+    res = 'Goal met: coffee in hand.'; cls = 'ok';
+  }
+  ids.forEach(i => { if (!J[i].seen) lastNew.add(i); J[i].seen++; });
+  $('#npcLine').textContent = line; $('#npcEn').textContent = en;
+  $('#result').className = 'result ' + cls;
+  $('#result').innerHTML = '<b>You said:</b> ' + sentence + '<br>' + res;
+  speak(line);
+  built = []; renderBank(); renderSlot(); renderJournal();
+}
+
+/* ---------- journal variants ---------- */
+const sayBtn = fr => `<button class="say" onclick="speak('${fr.replace(/'/g,"\\'")}')">▶</button>`;
+const dots = n => '●'.repeat(Math.min(n,5)) + '○'.repeat(Math.max(0,5-Math.min(n,5)));
+
+function viewA(){ // plain list
+  const rows = TILES.filter(t => J[t.id].seen).map(t =>
+    `<tr class="${lastNew.has(t.id)?'new':''}"><td>${sayBtn(t.fr)}</td><td>${t.fr}</td><td>${t.en}</td><td class="dots">${dots(J[t.id].seen)}</td></tr>`).join('');
+  return `<div class="j-note">Everything met so far, in order of discovery. Dots show how often you have used it.</div>
+    <table><tr><th></th><th>French</th><th>English</th><th>Used</th></tr>${rows || '<tr><td colspan="4" class="locked">Nothing yet.</td></tr>'}</table>`;
+}
+function viewB(){ // notebook grouped by situation
+  const bySit = {};
+  TILES.forEach(t => (bySit[J[t.id].sit] ||= []).push(t));
+  let out = '<div class="j-note">Grouped by situation. Unmet entries stay blank, so the page shows what is left to find.</div>';
+  Object.entries(bySit).forEach(([sit, ts]) => {
+    out += `<div class="group"><h3>${sit} (${ts.filter(t=>J[t.id].seen).length}/${ts.length})</h3><table>` +
+      ts.map(t => J[t.id].seen
+        ? `<tr class="${lastNew.has(t.id)?'new':''}"><td>${sayBtn(t.fr)}</td><td>${t.fr}</td><td>${t.en}</td></tr>`
+        : `<tr><td></td><td class="locked" colspan="2">? ? ?</td></tr>`).join('') + '</table></div>';
+  });
+  out += '<div class="group"><h3>Les directions (0/?)</h3><div class="locked" style="padding:4px 8px">Not visited yet.</div></div>';
+  return out;
+}
+function viewC(){ // needs: only what has gone wrong, phrased as in-world needs
+  const weak = TILES.filter(t => J[t.id].missed > 0);
+  let out = '<div class="j-note">No flashcards. Words that caused trouble come back as things the world asks of you.</div>';
+  if (!weak.length) return out + '<div class="locked">Nothing needs attention. Good.</div>';
+  weak.forEach(t => {
+    const ask = t.id==='svp' ? 'Marcel notices when a request is rude. Order again and be polite.'
+              : t.id==='voudrais' ? 'Marcel asks you to say what you want, in a full sentence.'
+              : 'Someone is waiting for you to use this word.';
+    out += `<div class="need"><b>${t.fr}</b> — ${t.en} ${sayBtn(t.fr)}<br>${ask}<br><span class="dots">${'●'.repeat(J[t.id].missed)}</span> missed</div>`;
+  });
+  return out;
+}
+function renderJournal(){ $('#journal').innerHTML = {a:viewA,b:viewB,c:viewC}[view](); }
+
+/* ---------- wiring ---------- */
+$('#say').onclick = () => { if (built.length) evaluate(); };
+$('#undo').onclick = () => { built.pop(); renderBank(); renderSlot(); };
+$('#clear').onclick = () => { built = []; renderBank(); renderSlot(); };
+$('#tabs').onclick = e => { const v = e.target.dataset.v; if(!v) return; view = v;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v===v)); renderJournal(); };
+$('#support').onchange = e => { $('#app').className = 'support-' + e.target.value; };
+
+renderBank(); renderSlot(); renderJournal();
+</script>
+</body>
+</html>

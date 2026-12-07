@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene editor</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin:12px; font:13px "Courier New", monospace; background:#1d1a16; color:#e8dcc0; }
+  canvas { display:block; margin:8px 0; cursor:crosshair; background:#000; }
+  button, select { font:inherit; padding:3px 8px; }
+  button.on { background:#b8402e; color:#fff; }
+  textarea { width:960px; height:160px; font:12px monospace; }
+  .warn { color:#ffb454; }
+</style>
+</head>
+<body>
+<div class="warn">Development tool. It shows every scene: do not open levels you have not played.</div>
+<div>
+  <select id="scene"><option value="">choose a scene…</option></select>
+  <button data-mode="move">move</button>
+  <button data-mode="walk">add walk corner</button>
+  <button data-mode="block">draw block</button>
+  <label><input type="checkbox" id="reach" checked> show reachable floor</label>
+  <span id="info"></span>
+</div>
+<canvas id="c" width="960" height="544"></canvas>
+<div>Drag to move corners, characters (green), objects (yellow) and the start (white). Right-click deletes a walk corner or block.
+Save the downloaded file over <span id="file">content/&lt;level&gt;/scenes.json</span>, then run <code>node tools/check_content.js</code>.</div>
+<p><button id="download">download scenes.json</button></p>
+<textarea id="out" readonly></textarea>
+
+<script src="js/engine/geometry.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const ctx = $('c').getContext('2d');
+const images = {};
+let game, levels = {}, level, name, scene, mode = 'move', drag = null, S, OX;
+
+const toScreen = ([x, y]) => [x * S - OX, y * S];
+const toArt = e => {
+  const r = $('c').getBoundingClientRect();
+  return [Math.round((e.clientX - r.left + OX) / S), Math.round((e.clientY - r.top) / S)];
+};
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const json = async p => (await fetch(p, { cache: 'no-cache' })).json();
+
+function image(src) {
+  if (!images[src]) { images[src] = new Image(); images[src].onload = draw; images[src].src = src; }
+  return images[src];
+}
+
+/* two-space JSON, with short arrays and objects kept on one line */
+function format(v, pad = '') {
+  const flat = JSON.stringify(v);
+  if (v === null || typeof v !== 'object' || flat.length + pad.length < 100) return flat;
+  const inner = pad + '  ';
+  const body = Array.isArray(v)
+    ? v.map(x => inner + format(x, inner))
+    : Object.entries(v).map(([k, x]) => `${inner}${JSON.stringify(k)}: ${format(x, inner)}`);
+  const [a, b] = Array.isArray(v) ? '[]' : '{}';
+  return `${a}\n${body.join(',\n')}\n${pad}${b}`;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, 960, 544);
+  if (!scene) return;
+  const bg = image(`assets/${scene.bg}.jpg`);
+  if (bg.complete) ctx.drawImage(bg, 0, 0);
+
+  if ($('reach').checked && scene.start) {
+    const seen = new Set(), todo = [scene.start];
+    ctx.fillStyle = 'rgba(80,200,255,.45)';
+    while (todo.length) {
+      const [x, y] = todo.pop(), k = x + ',' + y;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const [sx, sy] = toScreen([x, y]);
+      ctx.fillRect(sx - 1, sy - 1, 2, 2);
+      for (const [a, b] of [[12, 0], [-12, 0], [0, 12], [0, -12]])
+        if (Geo.free(shape(), x + a, y + b)) todo.push([x + a, y + b]);
+    }
+  }
+
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#4cf';
+  ctx.beginPath();
+  (scene.walk || []).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...toScreen(p)));
+  ctx.closePath();
+  ctx.stroke();
+  (scene.walk || []).forEach(p => dot(p, '#4cf'));
+
+  (scene.block || []).forEach(([a, b, c, d]) => {
+    const [x, y] = toScreen([a, b]), [x2, y2] = toScreen([c, d]);
+    ctx.fillStyle = 'rgba(255,60,40,.35)';
+    ctx.fillRect(x, y, x2 - x, y2 - y);
+  });
+
+  (scene.npcs || []).forEach(n => {
+    const img = image(`assets/${n.sprite}.png`), [x, y] = toScreen([n.x, n.y]), h = (scene.size || 150) * S;
+    if (img.complete) ctx.drawImage(img, x - img.width * h / img.height / 2, y - h, img.width * h / img.height, h);
+    dot([n.x, n.y], '#5f5', n.id);
+  });
+  (scene.spots || []).forEach(s => dot([s.x, s.y], '#fd3', s.id));
+  if (scene.start) dot(scene.start, '#fff', 'start');
+  $('out').value = format(levels[level]);
+}
+
+function dot(p, colour, label) {
+  const [x, y] = toScreen(p);
+  ctx.fillStyle = colour;
+  ctx.fillRect(x - 4, y - 4, 8, 8);
+  if (label) { ctx.fillStyle = '#000b'; ctx.fillRect(x + 6, y - 8, label.length * 7 + 4, 14); ctx.fillStyle = colour; ctx.fillText(label, x + 8, y + 3); }
+}
+
+/* the scene with the optional lists filled in, for walkability tests */
+const shape = () => ({ walk: scene.walk || [], block: scene.block || [], npcs: scene.npcs || [] });
+
+/* anything draggable near a point, as a function that moves it */
+function grab(p) {
+  const near = q => dist(toScreen(p), toScreen(q)) < 9;
+  const things = [...(scene.npcs || []), ...(scene.spots || [])];
+  const t = things.find(t => near([t.x, t.y]));
+  if (t) return q => { [t.x, t.y] = q; };
+  if (scene.start && near(scene.start)) return q => { scene.start = q; };
+  const i = (scene.walk || []).findIndex(near);
+  if (i >= 0) return q => { scene.walk[i] = q; };
+  return null;
+}
+
+/* insert a corner into the polygon edge closest to the point */
+function addCorner(p) {
+  scene.walk ||= [];
+  const w = scene.walk;
+  let best = w.length, cost = Infinity;
+  w.forEach((a, i) => {
+    const b = w[(i + 1) % w.length], extra = dist(a, p) + dist(p, b) - dist(a, b);
+    if (extra < cost) { cost = extra; best = i + 1; }
+  });
+  w.splice(best, 0, p);
+}
+
+$('c').addEventListener('mousedown', e => {
+  if (!scene || e.button !== 0) return;
+  const p = toArt(e);
+  if (mode === 'move') drag = grab(p);
+  else if (mode === 'walk') addCorner(p);
+  else {
+    scene.block ||= [];
+    const r = [...p, ...p];
+    scene.block.push(r);
+    drag = q => {
+      r[0] = Math.min(p[0], q[0]); r[1] = Math.min(p[1], q[1]);
+      r[2] = Math.max(p[0], q[0]); r[3] = Math.max(p[1], q[1]);
+    };
+  }
+  draw();
+});
+window.addEventListener('mousemove', e => {
+  if (!scene) return;
+  const p = toArt(e);
+  $('info').textContent = p.join(', ');
+  if (drag) { drag(p); draw(); }
+});
+window.addEventListener('mouseup', () => {
+  drag = null;
+  if (scene?.block) scene.block.splice(0, Infinity, ...scene.block.filter(([a, b, c, d]) => c - a > 5 && d - b > 5));
+  draw();
+});
+$('c').addEventListener('contextmenu', e => {
+  e.preventDefault();
+  if (!scene) return;
+  const p = toArt(e);
+  const i = (scene.walk || []).findIndex(q => dist(toScreen(p), toScreen(q)) < 9);
+  if (i >= 0 && scene.walk.length > 3) scene.walk.splice(i, 1);
+  else {
+    const j = (scene.block || []).findIndex(([a, b, c, d]) => p[0] >= a && p[0] <= c && p[1] >= b && p[1] <= d);
+    if (j >= 0) scene.block.splice(j, 1);
+  }
+  draw();
+});
+
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+});
+document.querySelector('[data-mode="move"]').click();
+$('reach').onchange = draw;
+$('scene').onchange = e => {
+  [level, name] = e.target.value.split('/');
+  scene = levels[level]?.[name];
+  if (level) $('file').textContent = `content/${level}/scenes.json`;
+  draw();
+};
+$('download').onclick = () => {
+  if (!level) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([format(levels[level]) + '\n'], { type: 'application/json' }));
+  a.download = 'scenes.json';
+  a.click();
+};
+
+(async () => {
+  game = await json('content/game.json');
+  S = 544 / game.art.height;
+  OX = Math.floor((Math.round(game.art.width * S) - 960) / 2);
+  for (const l of game.levels) {
+    levels[l] = await json(`content/${l}/scenes.json`);
+    Object.keys(levels[l]).forEach(n => $('scene').add(new Option(`${l} / ${n}`, `${l}/${n}`)));
+  }
+})();
+</script>
+</body>
+</html>

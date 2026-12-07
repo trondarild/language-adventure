@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Language adventure</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="game"></div>
+  <div id="hud">
+    <div id="hudLeft">
+      <div id="goal"></div>
+      <div id="bag"></div>
+    </div>
+    <div id="hudRight">
+      <button id="replay" hidden></button>
+      <select id="voice"></select>
+      <select id="support"></select>
+      <button id="journalBtn"></button>
+      <button id="reset"></button>
+    </div>
+  </div>
+  <div id="prompt" hidden></div>
+  <div id="panel" hidden></div>
+  <div id="journal" hidden></div>
+</div>
+<script src="vendor/phaser.min.js"></script>
+<script src="js/engine/content.js"></script>
+<script src="js/engine/rules.js"></script>
+<script src="js/engine/geometry.js"></script>
+<script src="js/engine/save.js"></script>
+<script src="js/lang/dom.js"></script>
+<script src="js/lang/tts.js"></script>
+<script src="js/lang/journal.js"></script>
+<script src="js/lang/exchange.js"></script>
+<script src="js/world/interpreter.js"></script>
+<script src="js/world/world.js"></script>
+<script src="js/world/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

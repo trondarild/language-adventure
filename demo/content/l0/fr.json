@@ -1,0 +1,119 @@
+{
+  "situations": {
+    "meet": "Faire connaissance"
+  },
+  "phrases": {
+    "bonjour": {
+      "t": "Bonjour",
+      "en": "hello",
+      "sit": "meet"
+    },
+    "appelle": {
+      "t": "Je m'appelle…",
+      "en": "My name is…",
+      "sit": "meet"
+    },
+    "cava": {
+      "t": "Ça va ?",
+      "en": "How are you?",
+      "sit": "meet"
+    },
+    "merci": {
+      "t": "merci",
+      "en": "thank you",
+      "sit": "meet"
+    }
+  },
+  "lines": {
+    "greetQ": {
+      "who": "helper",
+      "t": "Bonjour ! Comment tu t'appelles ?",
+      "en": "Hello! What's your name?",
+      "words": [
+        "bonjour"
+      ]
+    },
+    "greetAge": {
+      "who": "helper",
+      "t": "Vingt ans ? D'accord… et ton nom ?",
+      "en": "Twenty? Right… and your name?"
+    },
+    "greetBye": {
+      "who": "helper",
+      "t": "Au revoir ? Mais tu arrives !",
+      "en": "Goodbye? But you've only just arrived!"
+    },
+    "cavaQ": {
+      "who": "helper",
+      "t": "Enchanté, Alex ! Moi, c'est Sacha. Ça va ?",
+      "en": "Nice to meet you, Alex! I'm Sacha. How are you?",
+      "words": [
+        "cava"
+      ]
+    },
+    "cavaNo": {
+      "who": "helper",
+      "t": "Merci de quoi ? Je demande : ça va ?",
+      "en": "Thanks for what? I'm asking: how are you?"
+    },
+    "goCafe": {
+      "who": "helper",
+      "t": "Super ! Va au café, sur la place. Gaston a des nouvelles pour toi.",
+      "en": "Great! Go to the café on the square. Gaston has news for you."
+    },
+    "wait": {
+      "who": "helper",
+      "t": "Attends ! Bonjour !",
+      "en": "Wait! Hello!"
+    }
+  },
+  "exchanges": {
+    "greet": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "greetQ",
+          "choices": [
+            {
+              "t": "Je m'appelle Alex.",
+              "words": [
+                "appelle"
+              ],
+              "ok": true
+            },
+            {
+              "t": "J'ai vingt ans.",
+              "reply": "greetAge",
+              "miss": "appelle"
+            },
+            {
+              "t": "Au revoir !",
+              "reply": "greetBye"
+            }
+          ]
+        },
+        {
+          "line": "cavaQ",
+          "choices": [
+            {
+              "t": "Ça va bien, merci.",
+              "words": [
+                "merci"
+              ],
+              "ok": true
+            },
+            {
+              "t": "De rien.",
+              "reply": "cavaNo",
+              "miss": "cava"
+            }
+          ]
+        }
+      ],
+      "end": "goCafe"
+    }
+  },
+  "ui": {
+    "goal.greet": "Someone is waiting on the platform. Say hello."
+  }
+}
