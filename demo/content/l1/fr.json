@@ -798,6 +798,16 @@
       "who": "chief",
       "t": "Merci bien.",
       "en": "Thank you."
+    },
+    "garbled": {
+      "who": "baker",
+      "t": "Je ne comprends pas bien. Vous pouvez répéter ?",
+      "en": "I don't quite understand. Can you say that again?"
+    },
+    "garbledCafe": {
+      "who": "owner",
+      "t": "Comment ? Vous pouvez répéter ?",
+      "en": "What? Can you say that again?"
     }
   },
   "exchanges": {
@@ -817,13 +827,35 @@
       ],
       "rules": [
         {
-          "re": "^(bonjour )?voudrais cafe svp( merci)?$",
+          "re": "^(bonjour )?((voudrais )?cafe svp|svp (voudrais )?cafe|voudrais svp cafe)( merci)?$",
           "reply": "served",
           "ok": true,
           "ex": [
             "voudrais",
             "cafe",
             "svp"
+          ],
+          "also": [
+            [
+              "cafe",
+              "svp"
+            ],
+            [
+              "svp",
+              "voudrais",
+              "cafe"
+            ],
+            [
+              "bonjour",
+              "cafe",
+              "svp",
+              "merci"
+            ],
+            [
+              "voudrais",
+              "svp",
+              "cafe"
+            ]
           ]
         },
         {
@@ -833,7 +865,8 @@
           "ex": [
             "voudrais",
             "cafe"
-          ]
+          ],
+          "also": []
         },
         {
           "re": "^(bonjour )?voudrais the( svp)?( merci)?$",
@@ -883,13 +916,27 @@
       ],
       "rules": [
         {
-          "re": "^ou est cle( auberge)?( svp)?$",
+          "re": "^(svp )?(ou est cle( auberge)?|cle( auberge)? est ou)( svp)?$",
           "reply": "keyAt",
           "ok": true,
           "ex": [
             "ou",
             "est",
             "cle"
+          ],
+          "also": [
+            [
+              "cle",
+              "auberge",
+              "est",
+              "ou"
+            ],
+            [
+              "svp",
+              "ou",
+              "est",
+              "cle"
+            ]
           ]
         }
       ],
@@ -986,7 +1033,7 @@
       ],
       "rules": [
         {
-          "re": "^je voudraisw deux baguettes svp$",
+          "re": "^(bonjour )?((je voudraisw )?deux baguettes svp|svp (je voudraisw )?deux baguettes|je voudraisw svp deux baguettes)$",
           "reply": "bakerAnd",
           "ex": [
             "je",
@@ -995,7 +1042,28 @@
             "baguettes",
             "svp"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "deux",
+              "baguettes",
+              "svp"
+            ],
+            [
+              "svp",
+              "je",
+              "voudraisw",
+              "deux",
+              "baguettes"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "svp",
+              "deux",
+              "baguettes"
+            ]
+          ]
         },
         {
           "re": "^je voudraisw deux baguettes$",
@@ -1039,14 +1107,21 @@
       ],
       "rules": [
         {
-          "re": "^(et )?quatre croissants( svp)?$",
+          "re": "^((et )?quatre croissants( svp)?|svp quatre croissants)$",
           "reply": "bakerSum",
           "ex": [
             "quatre",
             "croissants",
             "svp"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "svp",
+              "quatre",
+              "croissants"
+            ]
+          ]
         },
         {
           "re": "^(et )?deux croissants( svp)?$",
@@ -1089,7 +1164,7 @@
       ],
       "rules": [
         {
-          "re": "^je voudraisw du lait svp$",
+          "re": "^(bonjour )?((je voudraisw )?du lait svp|svp (je voudraisw )?du lait|je voudraisw svp du lait)$",
           "reply": "milkYes",
           "ex": [
             "je",
@@ -1098,7 +1173,28 @@
             "lait",
             "svp"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "du",
+              "lait",
+              "svp"
+            ],
+            [
+              "svp",
+              "je",
+              "voudraisw",
+              "du",
+              "lait"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "svp",
+              "du",
+              "lait"
+            ]
+          ]
         },
         {
           "re": "^je voudraisw (dela|des) lait( svp)?$",
@@ -1238,7 +1334,7 @@
       ],
       "rules": [
         {
-          "re": "^(bonjour )?(je voudraisw )?(quatre croissants et une tartew|une tartew et quatre croissants) svp$",
+          "re": "^(bonjour )?((je voudraisw )?(quatre croissants( et)? une tartew|une tartew( et)? quatre croissants) svp|svp (je voudraisw )?(quatre croissants( et)? une tartew|une tartew( et)? quatre croissants)|je voudraisw svp (quatre croissants( et)? une tartew|une tartew( et)? quatre croissants))$",
           "reply": "got",
           "ex": [
             "je",
@@ -1250,10 +1346,56 @@
             "tartew",
             "svp"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "une",
+              "tartew",
+              "et",
+              "quatre",
+              "croissants",
+              "svp"
+            ],
+            [
+              "svp",
+              "je",
+              "voudraisw",
+              "une",
+              "tartew",
+              "et",
+              "quatre",
+              "croissants"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "quatre",
+              "croissants",
+              "une",
+              "tartew",
+              "svp"
+            ],
+            [
+              "quatre",
+              "croissants",
+              "une",
+              "tartew",
+              "svp"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "svp",
+              "quatre",
+              "croissants",
+              "et",
+              "une",
+              "tartew"
+            ]
+          ]
         },
         {
-          "re": "^(bonjour )?(je voudraisw )?(quatre croissants et une tartew|une tartew et quatre croissants)$",
+          "re": "^(bonjour )?(je voudraisw )?(quatre croissants( et)? une tartew|une tartew( et)? quatre croissants)$",
           "reply": "please",
           "ex": [
             "je",
@@ -1265,6 +1407,20 @@
             "tartew"
           ],
           "miss": "svp"
+        },
+        {
+          "re": "^(?=.*\\bquatre croissants\\b)(?=.*\\bune tartew\\b)",
+          "reply": "garbled",
+          "ex": [
+            "voudraisw",
+            "quatre",
+            "croissants",
+            "et",
+            "une",
+            "tartew",
+            "svp"
+          ],
+          "miss": "voudraisw"
         }
       ],
       "fallback": {
@@ -1292,7 +1448,7 @@
       ],
       "rules": [
         {
-          "re": "^(bonjour )?(je voudraisw )?(the et cafe|cafe et the) svp$",
+          "re": "^(bonjour )?((je voudraisw )?(the( et)? cafe|cafe( et)? the) svp|svp (je voudraisw )?(the( et)? cafe|cafe( et)? the)|je voudraisw svp (the( et)? cafe|cafe( et)? the))$",
           "reply": "gotCafe",
           "ex": [
             "je",
@@ -1302,10 +1458,46 @@
             "cafe",
             "svp"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "cafe",
+              "et",
+              "the",
+              "svp"
+            ],
+            [
+              "svp",
+              "je",
+              "voudraisw",
+              "cafe",
+              "et",
+              "the"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "the",
+              "cafe",
+              "svp"
+            ],
+            [
+              "the",
+              "cafe",
+              "svp"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "svp",
+              "the",
+              "et",
+              "cafe"
+            ]
+          ]
         },
         {
-          "re": "^(bonjour )?(je voudraisw )?(the et cafe|cafe et the)$",
+          "re": "^(bonjour )?(je voudraisw )?(the( et)? cafe|cafe( et)? the)$",
           "reply": "pleaseCafe",
           "ex": [
             "je",
@@ -1315,6 +1507,18 @@
             "cafe"
           ],
           "miss": "svp"
+        },
+        {
+          "re": "^(?=.*\\bthe\\b)(?=.*\\bcafe\\b)",
+          "reply": "garbledCafe",
+          "ex": [
+            "voudraisw",
+            "the",
+            "et",
+            "cafe",
+            "svp"
+          ],
+          "miss": "voudraisw"
         }
       ],
       "fallback": {
@@ -1345,7 +1549,7 @@
       ],
       "rules": [
         {
-          "re": "^(bonjour )?(je voudraisw )?(un painw et deux painchoc|deux painchoc et un painw) svp$",
+          "re": "^(bonjour )?((je voudraisw )?(un painw( et)? deux painchoc|deux painchoc( et)? un painw) svp|svp (je voudraisw )?(un painw( et)? deux painchoc|deux painchoc( et)? un painw)|je voudraisw svp (un painw( et)? deux painchoc|deux painchoc( et)? un painw))$",
           "reply": "got",
           "ex": [
             "je",
@@ -1357,10 +1561,56 @@
             "painchoc",
             "svp"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "deux",
+              "painchoc",
+              "et",
+              "un",
+              "painw",
+              "svp"
+            ],
+            [
+              "svp",
+              "je",
+              "voudraisw",
+              "deux",
+              "painchoc",
+              "et",
+              "un",
+              "painw"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "un",
+              "painw",
+              "deux",
+              "painchoc",
+              "svp"
+            ],
+            [
+              "un",
+              "painw",
+              "deux",
+              "painchoc",
+              "svp"
+            ],
+            [
+              "je",
+              "voudraisw",
+              "svp",
+              "un",
+              "painw",
+              "et",
+              "deux",
+              "painchoc"
+            ]
+          ]
         },
         {
-          "re": "^(bonjour )?(je voudraisw )?(un painw et deux painchoc|deux painchoc et un painw)$",
+          "re": "^(bonjour )?(je voudraisw )?(un painw( et)? deux painchoc|deux painchoc( et)? un painw)$",
           "reply": "please",
           "ex": [
             "je",
@@ -1372,6 +1622,20 @@
             "painchoc"
           ],
           "miss": "svp"
+        },
+        {
+          "re": "^(?=.*\\bun painw\\b)(?=.*\\bdeux painchoc\\b)",
+          "reply": "garbled",
+          "ex": [
+            "voudraisw",
+            "un",
+            "painw",
+            "et",
+            "deux",
+            "painchoc",
+            "svp"
+          ],
+          "miss": "voudraisw"
         }
       ],
       "fallback": {

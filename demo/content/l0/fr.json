@@ -431,22 +431,34 @@
       ],
       "rules": [
         {
-          "re": "^comment vousvous$",
+          "re": "^(comment vousvous|vousvous comment)$",
           "reply": "chiefName",
           "ex": [
             "comment",
             "vousvous"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "vousvous",
+              "comment"
+            ]
+          ]
         },
         {
-          "re": "^comment tutappelles$",
+          "re": "^(comment tutappelles|tutappelles comment)$",
           "reply": "chiefTu",
           "ex": [
             "comment",
             "tutappelles"
           ],
-          "miss": "vousvous"
+          "miss": "vousvous",
+          "also": [
+            [
+              "tutappelles",
+              "comment"
+            ]
+          ]
         },
         {
           "re": "^quelage",
@@ -559,7 +571,7 @@
       ],
       "rules": [
         {
-          "re": "^train( deville)? arrive aquel( svp)?$",
+          "re": "^((train( deville)? arrive aquel|aquel arrive train( deville)?|aquel train( deville)? arrive)( svp)?|svp (train( deville)? arrive aquel|aquel arrive train( deville)?|aquel train( deville)? arrive))$",
           "reply": "trainOk",
           "ex": [
             "train",
@@ -567,10 +579,36 @@
             "arrive",
             "aquel"
           ],
-          "ok": true
+          "ok": true,
+          "also": [
+            [
+              "aquel",
+              "arrive",
+              "train",
+              "deville",
+              "svp"
+            ],
+            [
+              "aquel",
+              "train",
+              "deville",
+              "arrive"
+            ],
+            [
+              "svp",
+              "train",
+              "arrive",
+              "aquel"
+            ],
+            [
+              "aquel",
+              "arrive",
+              "train"
+            ]
+          ]
         },
         {
-          "re": "^train( deville)? part aquel( svp)?$",
+          "re": "^((train( deville)? part aquel|aquel part train( deville)?|aquel train( deville)? part)( svp)?|svp (train( deville)? part aquel|aquel part train( deville)?|aquel train( deville)? part))$",
           "reply": "trainPart",
           "ex": [
             "train",
@@ -578,7 +616,33 @@
             "part",
             "aquel"
           ],
-          "miss": "arrive"
+          "miss": "arrive",
+          "also": [
+            [
+              "aquel",
+              "part",
+              "train",
+              "deville",
+              "svp"
+            ],
+            [
+              "aquel",
+              "train",
+              "deville",
+              "part"
+            ],
+            [
+              "svp",
+              "train",
+              "part",
+              "aquel"
+            ],
+            [
+              "aquel",
+              "part",
+              "train"
+            ]
+          ]
         }
       ],
       "fallback": {

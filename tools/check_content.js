@@ -72,7 +72,8 @@ function checkReferences({ game, pack, scenes, quests }) {
   for (const [, id] of code.matchAll(/'((?:ui|verb)\.\w+)'/g)) need(pack.ui, id, 'interface text', 'engine code');
 }
 
-/* Each sentence rule carries an example ("ex": tile ids) that must reach it. */
+/* Each sentence rule carries an example ("ex": tile ids) that must reach it,
+   and may list other accepted word orders in "also". */
 function checkExchanges({ pack }) {
   for (const [id, ex] of Object.entries(pack.exchanges)) {
     const w = `exchange ${id}`;
@@ -95,6 +96,11 @@ function checkExchanges({ pack }) {
         const s = r.ex;
         if (!s || !s.every(t => ex.tiles.includes(t)) || new Set(s).size !== s.length) return fail(`${w}: rule ${i} needs an example built from distinct tiles of this exchange`);
         if (res.findIndex(x => x.test(s.join(' '))) !== i) fail(`${w}: the example for rule ${i} does not reach it`);
+        /* other word orders that must be understood the same way */
+        for (const alt of r.also || []) {
+          if (!alt.every(t => ex.tiles.includes(t))) fail(`${w}: rule ${i} lists an alternative using a missing tile`);
+          else if (res.findIndex(x => x.test(alt.join(' '))) !== i) fail(`${w}: rule ${i} does not accept "${alt.join(' ')}"`);
+        }
       });
       if (!ex.rules.some(r => r.ok)) fail(`${w}: cannot be passed`);
     } else if (ex.type === 'number') {
