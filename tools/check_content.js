@@ -100,7 +100,13 @@ function checkExchanges({ pack }) {
     } else if (ex.type === 'number') {
       for (const k of ['line', 'retry']) {
         line(ex[k]);
-        if (pack.lines[ex[k]] && !pack.lines[ex[k]].t.includes('{n}')) fail(`${w}: "${k}" line lacks {n}`);
+        const needsNumber = k === 'retry' || !ex.recall;
+        if (pack.lines[ex[k]] && pack.lines[ex[k]].t.includes('{n}') !== needsNumber) fail(`${w}: "${k}" line ${needsNumber ? 'lacks' : 'must not contain'} {n}`);
+      }
+      if (ex.recall) {
+        const source = Object.values(pack.exchanges).find(x => x.store === ex.recall);
+        if (!source) fail(`${w}: nothing stores "${ex.recall}"`);
+        else if (source.min !== ex.min || source.max !== ex.max) fail(`${w}: range differs from the exchange that stores "${ex.recall}"`);
       }
       line(ex.done);
       if (!(ex.min >= 0 && ex.max >= ex.min)) fail(`${w}: bad number range`);
@@ -154,7 +160,7 @@ function checkCompletion({ game, pack, scenes, quests }) {
   const cost = id => {
     const ex = pack.exchanges[id];
     if (ex.type === 'pool') return Math.max(...ex.of.map(cost));
-    return ex.charge ? ex.max : 0;
+    return ex.charge ? ex.max : ex.refund ? -ex.max : 0;
   };
   const key = s => JSON.stringify([s.scene, Object.keys(s.flags).sort(), Object.entries(s.items).sort(), s.coins]);
   const copy = s => ({ scene: s.scene, coins: s.coins, flags: { ...s.flags }, items: { ...s.items } });
@@ -166,7 +172,8 @@ function checkCompletion({ game, pack, scenes, quests }) {
       states = states.flatMap(st => {
         if (a.run) {
           const paid = copy(st);
-          if (cost(a.run)) Rules.apply({ pay: cost(a.run) }, paid);
+          const c = cost(a.run);
+          if (c) Rules.apply(c > 0 ? { pay: c } : { earn: -c }, paid);
           return [...run(a.then, paid), ...run(a.else, copy(st))];
         }
         const n = copy(st);

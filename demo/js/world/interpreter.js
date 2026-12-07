@@ -31,8 +31,9 @@ const Quest = {
       if (Rules.apply(a, this.state)) continue;
       if ('say' in a) await Lang.say(a.say);
       else if ('run' in a) {
-        const passed = await Lang.run(a.run);
-        if (passed && Lang.paid) Rules.apply({ pay: Lang.paid }, this.state);
+        const passed = await Lang.run(a.run, this.state.memory);
+        if (passed && Lang.paid) Rules.apply(Lang.paid > 0 ? { pay: Lang.paid } : { earn: -Lang.paid }, this.state);
+        if (passed && Lang.stored) this.state.memory[Lang.stored.key] = Lang.stored.value;
         await this.perform((passed ? a.then : a.else) || [], world);
       }
       else if ('go' in a) world.go(a.go, a.at);

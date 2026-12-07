@@ -110,6 +110,61 @@
       "en": "10",
       "sit": "numbers",
       "need": "Listen for 10 again."
+    },
+    "jaians": {
+      "t": "j'ai … ans",
+      "en": "I am … years old",
+      "sit": "meet",
+      "need": "Age takes avoir: j'ai … ans."
+    },
+    "habite": {
+      "t": "j'habite",
+      "en": "I live",
+      "sit": "meet",
+      "need": "Say where you live with j'habite."
+    },
+    "jours": {
+      "t": "des jours",
+      "en": "days",
+      "sit": "meet"
+    },
+    "train": {
+      "t": "le train",
+      "en": "the train",
+      "sit": "meet"
+    },
+    "quai": {
+      "t": "le quai",
+      "en": "the platform",
+      "sit": "meet",
+      "need": "Which platform?"
+    },
+    "quel": {
+      "t": "quel",
+      "en": "which",
+      "sit": "meet",
+      "need": "Quel asks “which”."
+    },
+    "arrive": {
+      "t": "arrive",
+      "en": "arrives",
+      "sit": "meet"
+    },
+    "part": {
+      "t": "part",
+      "en": "leaves",
+      "sit": "meet"
+    },
+    "aquel": {
+      "t": "à quel quai",
+      "en": "at which platform",
+      "sit": "meet",
+      "need": "Ask “at which platform”: à quel quai."
+    },
+    "deville": {
+      "t": "de la ville",
+      "en": "from the city",
+      "sit": "meet"
     }
   },
   "lines": {
@@ -146,8 +201,8 @@
     },
     "goCafe": {
       "who": "helper",
-      "t": "Tu as ta valise ? Parfait. Va au café, sur la place. Gaston a des nouvelles pour toi.",
-      "en": "Got your suitcase? Perfect. Go to the café on the square. Gaston has news for you."
+      "t": "Maintenant, va au café, sur la place. Gaston a des nouvelles pour toi.",
+      "en": "Now go to the café on the square. Gaston has news for you."
     },
     "wait": {
       "who": "helper",
@@ -215,6 +270,107 @@
       "who": "chief",
       "t": "Bonne journée !",
       "en": "Have a nice day!"
+    },
+    "formName": {
+      "who": "chief",
+      "t": "Pour la valise, quelques questions. Quel est votre nom ?",
+      "en": "For the suitcase, a few questions. What is your name?"
+    },
+    "formAge": {
+      "who": "chief",
+      "t": "Vous avez quel âge ?",
+      "en": "How old are you?",
+      "words": [
+        "jaians"
+      ]
+    },
+    "formWhere": {
+      "who": "chief",
+      "t": "Et vous habitez où, ici ?",
+      "en": "And where are you living, here?",
+      "words": [
+        "habite"
+      ]
+    },
+    "formNameNo": {
+      "who": "chief",
+      "t": "Non, votre NOM, s'il vous plaît.",
+      "en": "No, your NAME, please."
+    },
+    "formAgeNo": {
+      "who": "chief",
+      "t": "Pardon ? Quel âge avez-vous ?",
+      "en": "Sorry? How old are you?"
+    },
+    "formWhereNo": {
+      "who": "chief",
+      "t": "Je demande où vous habitez.",
+      "en": "I'm asking where you live."
+    },
+    "formEnd": {
+      "who": "chief",
+      "t": "Parfait. La valise est dans un casier. Revenez me voir pour le numéro.",
+      "en": "Perfect. The suitcase is in a locker. Come back to me for the number."
+    },
+    "trainAsk": {
+      "who": "helper",
+      "t": "Ma tante arrive en train, de la ville. Demande à Odile : à quel quai ?",
+      "en": "My aunt is arriving by train, from the city. Ask Odile: at which platform?",
+      "words": [
+        "train",
+        "quai",
+        "arrive"
+      ]
+    },
+    "trainWhich": {
+      "who": "chief",
+      "t": "Oui ? Vous avez une question ?",
+      "en": "Yes? Do you have a question?"
+    },
+    "trainOk": {
+      "who": "chief",
+      "t": "Le train de la ville ? Un instant, je regarde.",
+      "en": "The train from the city? One moment, I'll look."
+    },
+    "trainPart": {
+      "who": "chief",
+      "t": "Il « part » ? Non : vous attendez quelqu'un, il ARRIVE.",
+      "en": "It “leaves”? No: you are meeting someone, it ARRIVES."
+    },
+    "trainWhat": {
+      "who": "chief",
+      "t": "Je ne comprends pas la question.",
+      "en": "I don't understand the question."
+    },
+    "platformAt": {
+      "who": "chief",
+      "t": "Il arrive au quai numéro {n}.",
+      "en": "It arrives at platform number {n}."
+    },
+    "platformNo": {
+      "who": "chief",
+      "t": "Écoutez : le quai numéro {n}.",
+      "en": "Listen: platform number {n}."
+    },
+    "platformOk": {
+      "who": "chief",
+      "t": "C'est ça. Dites-le à Sacha !",
+      "en": "That's it. Tell Sacha!"
+    },
+    "tellAsk": {
+      "who": "helper",
+      "t": "Alors ? C'est quel quai ?",
+      "en": "So? Which platform is it?"
+    },
+    "tellNo": {
+      "who": "helper",
+      "t": "Mais non… regarde, tu l'as écrit sur ta main : {n} !",
+      "en": "No, no… look, you wrote it on your hand: {n}!"
+    },
+    "tellOk": {
+      "who": "helper",
+      "t": "Merci ! Elle arrive ce soir.",
+      "en": "Thanks! She arrives this evening."
     }
   },
   "exchanges": {
@@ -315,12 +471,150 @@
       "min": 1,
       "max": 10,
       "rounds": 2
+    },
+    "form": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "formName",
+          "choices": [
+            {
+              "t": "Je m'appelle Alex.",
+              "ok": true,
+              "words": [
+                "appelle"
+              ]
+            },
+            {
+              "t": "Ça va bien.",
+              "reply": "formNameNo",
+              "miss": "appelle"
+            },
+            {
+              "t": "C'est une valise.",
+              "reply": "formNameNo",
+              "miss": "appelle"
+            }
+          ]
+        },
+        {
+          "line": "formAge",
+          "choices": [
+            {
+              "t": "J'ai vingt-quatre ans.",
+              "ok": true,
+              "words": [
+                "jaians"
+              ]
+            },
+            {
+              "t": "Je suis vingt-quatre ans.",
+              "reply": "formAgeNo",
+              "miss": "jaians"
+            },
+            {
+              "t": "Il est vingt-quatre heures.",
+              "reply": "formAgeNo",
+              "miss": "jaians"
+            }
+          ]
+        },
+        {
+          "line": "formWhere",
+          "choices": [
+            {
+              "t": "J'habite à l'auberge.",
+              "ok": true,
+              "words": [
+                "habite"
+              ]
+            },
+            {
+              "t": "J'habite vingt-quatre ans.",
+              "reply": "formWhereNo",
+              "miss": "habite"
+            },
+            {
+              "t": "Je viens en train.",
+              "reply": "formWhereNo",
+              "miss": "habite"
+            }
+          ]
+        }
+      ],
+      "end": "formEnd"
+    },
+    "askTrain": {
+      "type": "build",
+      "line": "trainWhich",
+      "goal": "Ask what Sacha wants to know.",
+      "tiles": [
+        "train",
+        "deville",
+        "arrive",
+        "part",
+        "aquel",
+        "comment",
+        "svp"
+      ],
+      "rules": [
+        {
+          "re": "^train( deville)? arrive aquel( svp)?$",
+          "reply": "trainOk",
+          "ex": [
+            "train",
+            "deville",
+            "arrive",
+            "aquel"
+          ],
+          "ok": true
+        },
+        {
+          "re": "^train( deville)? part aquel( svp)?$",
+          "reply": "trainPart",
+          "ex": [
+            "train",
+            "deville",
+            "part",
+            "aquel"
+          ],
+          "miss": "arrive"
+        }
+      ],
+      "fallback": {
+        "reply": "trainWhat",
+        "miss": "aquel"
+      }
+    },
+    "hearPlatform": {
+      "type": "number",
+      "goal": "Note the platform. Remember it.",
+      "line": "platformAt",
+      "retry": "platformNo",
+      "done": "platformOk",
+      "min": 1,
+      "max": 10,
+      "store": "quai"
+    },
+    "tellPlatform": {
+      "type": "number",
+      "goal": "Tell Sacha the platform, from memory.",
+      "line": "tellAsk",
+      "retry": "tellNo",
+      "done": "tellOk",
+      "min": 1,
+      "max": 10,
+      "recall": "quai"
     }
   },
   "ui": {
     "goal.greet": "Someone is waiting on the platform. Say hello.",
     "goal.chief": "Your suitcase is missing. Find out who is in charge here: ask their name.",
-    "goal.bag": "Get your suitcase back. Listen for the number."
+    "goal.bag": "Get your suitcase back. Listen for the number.",
+    "goal.form": "The station master has some questions before she hands over your suitcase.",
+    "goal.sacha": "Suitcase in hand. Sacha wants a word.",
+    "goal.train": "Find out what Sacha needs to know. Press R to hear Sacha again.",
+    "goal.tell": "Tell Sacha what you found out."
   },
   "items": {
     "bag": "suitcase"

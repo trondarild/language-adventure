@@ -51,7 +51,9 @@ try {
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
   await ready();
 
+  let marked = null;
   const steps = {
+    mark: async () => { marked = await run(() => Quest.state.coins); },
     talk: target => run(async target => {
       const w = App.world();
       const t = [...w.npcs, ...w.map.spots].find(t => t.id === target);
@@ -118,7 +120,7 @@ try {
     }, answer),
     exit: edge => run(edge => { const w = App.world(); w.pos.x = edge === 'right' ? App.content.game.art.width - 5 : 5; }, edge),
     reload: async () => { await send('Page.reload'); await sleep(300); await ready(); },
-    expect: want => run(want => {
+    expect: want => run((want, marked) => {
       const got = { scene: App.world().mapName, ...Quest.state, journal: [...Journal.seen], needs: Object.keys(Journal.missed) };
       const bad = [];
       if (want.scene && want.scene !== got.scene) bad.push(`scene is ${got.scene}`);
@@ -126,12 +128,13 @@ try {
       const sorted = o => JSON.stringify(Object.entries(o).sort());
       if (want.items && sorted(want.items) !== sorted(got.items)) bad.push(`items are ${JSON.stringify(got.items)}`);
       if (want.support && want.support !== Lang.support) bad.push(`support is ${Lang.support}`);
+      if (want.coinsAsMarked && got.coins !== marked) bad.push(`coins are ${got.coins}, were ${marked}`);
       if ('coins' in want && want.coins !== got.coins) bad.push(`coins are ${got.coins}`);
       for (const p of want.journal || []) if (!got.journal.includes(p)) bad.push(`journal lacks ${p}`);
       for (const p of want.needs || []) if (!got.needs.includes(p)) bad.push(`needs lack ${p}`);
       if (Lang.busy) bad.push('still busy');
       if (bad.length) throw new Error(bad.join('; '));
-    }, want),
+    }, want, marked),
     shot: async name => {
       if (shots) writeFileSync(join(shots, `${name}.png`), Buffer.from((await send('Page.captureScreenshot')).result.data, 'base64'));
     },

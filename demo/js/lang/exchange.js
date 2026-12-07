@@ -7,7 +7,9 @@ const Lang = {
   current: null,      // the exchange in progress (also read by the playthrough tool)
   turn: 0,
   answer: null,       // number the player is listening for
-  paid: 0,            // coins the last exchange costs, for the quest layer to deduct
+  paid: 0,            // coins the last exchange cost (negative: paid back)
+  stored: null,       // { key, value } for the quest layer to remember
+  memory: {},         // numbers remembered from earlier exchanges
   slips: 0,           // wrong answers in the current exchange
   history: [],        // recent exchanges: was each right first time?
   lastFromPool: null,
@@ -48,7 +50,9 @@ const Lang = {
     });
   },
 
-  async run(exId) {
+  async run(exId, memory = {}) {
+    this.memory = memory;
+    this.stored = null;
     let ex = PACK.exchanges[exId];
     if (ex.type === 'pool') ex = PACK.exchanges[this.fromPool(ex)];
     this.current = ex;
@@ -84,14 +88,15 @@ const Lang = {
   async number(ex) {
     let n;
     for (let round = 0; round < (ex.rounds || 1); round++) {
-      n = this.pickNumber(ex.min, ex.max, n);
+      /* "recall": the player reports a number heard earlier, and is not told it again */
+      n = ex.recall ? this.memory[ex.recall] ?? ex.min : this.pickNumber(ex.min, ex.max, n);
       const own = PACK.phrases['n' + n] ? 'n' + n : null;
       const base = own || (PACK.phrases['n' + (n - n % 10)] ? 'n' + (n - n % 10) : null);
-      Journal.meet(own ? [own] : []);
+      if (!ex.recall) Journal.meet(own ? [own] : []);
       let line = ex.line, wrong = false;
       for (;;) {
         this.answer = n;
-        const given = await this.keypad(ex, line, n);
+        const given = await this.keypad(ex, line, ex.recall && !wrong ? undefined : n);
         if (given === null) { this.close(); return false; }
         if (given === n) break;
         wrong = true;
@@ -101,6 +106,8 @@ const Lang = {
       if (!wrong && own) Journal.resolve([own]);
     }
     if (ex.charge) this.paid = n;
+    if (ex.refund) this.paid = -n;
+    if (ex.store) this.stored = { key: ex.store, value: n };
     await this.say(ex.done);
     return true;
   },

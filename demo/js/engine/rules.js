@@ -6,7 +6,7 @@
   const OTHER_ACTIONS = ['say', 'run', 'go', 'journalMiss', 'journalResolve'];
 
   function newState(game) {
-    return { flags: {}, items: { ...game.start.items }, coins: game.start.coins };
+    return { flags: {}, items: { ...game.start.items }, coins: game.start.coins, memory: {} };
   }
 
   /* an absent condition is true */

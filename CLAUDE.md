@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Phases 1 and 2 of `build-plan.md` are built: Levels 0 and 1 are playable and await the user's play test. Story play is well short of the hour Phase 2 aimed at. Levels 2 onwards are not to be written until the user has judged whether the language carries the game.
+Phases 1 and 2 of `build-plan.md` are built: Levels 0 and 1 are playable and play-tested: the user finds the language integrated and the difficulty and French fine, so the mechanics stand. Both levels have since been lengthened; the new material awaits a play test.
+
+Design rule from the user: an exchange needs an in-world reason. Repeating back what a character has just said feels tacked on. Prefer relaying information between people (hear a request from one, act on it with another, report back).
 
 ## Commands
 
@@ -24,7 +26,7 @@ Content is data; the engine knows ids, never words.
 - `demo/content/game.json`: level list, language, start state, completion condition, save version.
 - `demo/content/<lang>.json`: shared pack (voices, character names, interface text).
 - `demo/content/<level>/`: `scenes.json` (geometry in 1376 x 768 source-art pixels), `quests.json` (goals, replay line, interaction rules), `<lang>.json` (all text, tiles, sentence rules as regexes over tile ids). Ids are global across levels. A later level may add to an earlier scene, and its interaction rules take priority; goals are tried in level order, first match wins, so every goal needs a condition that stops matching.
-- Exchange types (in the language pack): `choice`, `build` (every sentence rule needs an `ex` example of tile ids), `number` (hear a number from `numbers` in the shared pack; `charge` deducts it as a price), `pool` (picks a member that practises a missed phrase). Lines for `number` contain `{n}`.
+- Exchange types (in the language pack): `choice`, `build` (every sentence rule needs an `ex` example of tile ids), `number` (hear a number from `numbers` in the shared pack; `charge` deducts it as a price, `store` remembers it in the save, `recall` asks the player to report it later, `refund` pays it back), `pool` (picks a member that practises a missed phrase). Lines for `number` contain `{n}`.
 - Quest rules are `{if, do}`; the first rule whose condition holds runs. Conditions: `flag`, `not`, `all`, `any`, `has`, `coins`. Actions: `say`, `run` (with `then`/`else`), `go`, `set`, `give`, `take`, `pay`, `earn`, `journalMiss`, `journalResolve`. Backdrop changes are scene `variants` with a condition.
 - `demo/js/engine/` is shared with the checker (content merge, rule semantics, walkability), so change behaviour there and not in a copy. `save.js` holds the save format: bump `saveVersion` and add a migration when saved state changes shape.
 - `demo/js/lang/` is the language layer, plain DOM with no Phaser, entered through `Lang.say` and `Lang.run`. `demo/js/world/` holds the quest interpreter, the Phaser scene and the HUD.

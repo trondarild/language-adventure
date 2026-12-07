@@ -75,6 +75,10 @@ Past and future tenses appear at the language level where they are introduced, n
 - Starting level is chosen by the player. The game proposes a change after a run of successful or struggling exchanges and the player decides.
 - Difficulty comes from content: chunk size, distractors, speech rate, whether text accompanies audio.
 
+## Exchanges need a reason
+
+An exchange should move information or goods between people. Echoing back what a character has just said feels like a drill. The preferred pattern is a relay: hear a request or fact from one person, use it with another, and report back from memory.
+
 ## Keeping mechanics from overshadowing language
 
 Checks to apply when adding any feature:

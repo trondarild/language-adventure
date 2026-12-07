@@ -100,7 +100,172 @@
     },
     {
       "if": {
-        "flag": "kitchen"
+        "all": [
+          {
+            "flag": "kitchen"
+          },
+          {
+            "not": {
+              "flag": "want1"
+            }
+          }
+        ]
+      },
+      "text": "goal.e1ask"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "want1"
+          },
+          {
+            "not": {
+              "has": "parcelG"
+            }
+          },
+          {
+            "not": {
+              "flag": "done1"
+            }
+          }
+        ]
+      },
+      "text": "goal.e1buy"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "has": "parcelG"
+          },
+          {
+            "not": {
+              "flag": "done1"
+            }
+          }
+        ]
+      },
+      "text": "goal.e1give"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "done1"
+          },
+          {
+            "not": {
+              "flag": "want2"
+            }
+          }
+        ]
+      },
+      "text": "goal.e2ask"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "want2"
+          },
+          {
+            "not": {
+              "has": "parcelN"
+            }
+          },
+          {
+            "not": {
+              "flag": "done2"
+            }
+          }
+        ]
+      },
+      "text": "goal.e2buy"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "has": "parcelN"
+          },
+          {
+            "not": {
+              "flag": "done2"
+            }
+          }
+        ]
+      },
+      "text": "goal.e2give"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "done2"
+          },
+          {
+            "not": {
+              "flag": "want3"
+            }
+          }
+        ]
+      },
+      "text": "goal.e3ask"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "want3"
+          },
+          {
+            "not": {
+              "has": "parcelO"
+            }
+          },
+          {
+            "not": {
+              "flag": "done3"
+            }
+          }
+        ]
+      },
+      "text": "goal.e3buy"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "has": "parcelO"
+          },
+          {
+            "not": {
+              "flag": "done3"
+            }
+          }
+        ]
+      },
+      "text": "goal.e3give"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "done3"
+          },
+          {
+            "not": {
+              "flag": "lunch"
+            }
+          }
+        ]
+      },
+      "text": "goal.lunch"
+    },
+    {
+      "if": {
+        "flag": "lunch"
       },
       "text": "goal.free"
     }
@@ -140,10 +305,187 @@
         ]
       },
       "line": "errandList"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "want1"
+          },
+          {
+            "not": {
+              "flag": "done1"
+            }
+          },
+          {
+            "not": {
+              "has": "parcelG"
+            }
+          }
+        ]
+      },
+      "line": "req1"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "want2"
+          },
+          {
+            "not": {
+              "flag": "done2"
+            }
+          },
+          {
+            "not": {
+              "has": "parcelN"
+            }
+          }
+        ]
+      },
+      "line": "req2"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "want3"
+          },
+          {
+            "not": {
+              "flag": "done3"
+            }
+          },
+          {
+            "not": {
+              "has": "parcelO"
+            }
+          }
+        ]
+      },
+      "line": "req3"
     }
   ],
   "interactions": {
     "owner": [
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "kitchen"
+            },
+            {
+              "not": {
+                "flag": "want1"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "req1"
+          },
+          {
+            "set": "want1"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "has": "parcelG"
+            },
+            {
+              "not": {
+                "flag": "done1"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "give1",
+            "then": [
+              {
+                "run": "back1",
+                "then": [
+                  {
+                    "take": "parcelG"
+                  },
+                  {
+                    "set": "done1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "want1"
+            },
+            {
+              "not": {
+                "flag": "done1"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "req1"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "want2"
+            },
+            {
+              "not": {
+                "flag": "done2"
+              }
+            },
+            {
+              "not": {
+                "has": "parcelN"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "buy2",
+            "then": [
+              {
+                "run": "pay2",
+                "then": [
+                  {
+                    "give": "parcelN"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "flag": "lunch"
+        },
+        "do": [
+          {
+            "run": "till"
+          }
+        ]
+      },
       {
         "if": {
           "all": [
@@ -175,16 +517,6 @@
                 ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "if": {
-          "flag": "kitchen"
-        },
-        "do": [
-          {
-            "run": "till"
           }
         ]
       },
@@ -554,6 +886,30 @@
         ]
       },
       {
+        "if": {
+          "all": [
+            {
+              "flag": "done3"
+            },
+            {
+              "not": {
+                "flag": "lunch"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "lunch",
+            "then": [
+              {
+                "set": "lunch"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "do": [
           {
             "say": "kitchenDone"
@@ -577,11 +933,152 @@
     "baker": [
       {
         "if": {
+          "all": [
+            {
+              "flag": "want1"
+            },
+            {
+              "not": {
+                "flag": "done1"
+              }
+            },
+            {
+              "not": {
+                "has": "parcelG"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "buy1",
+            "then": [
+              {
+                "run": "pay1",
+                "then": [
+                  {
+                    "give": "parcelG"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "done1"
+            },
+            {
+              "not": {
+                "flag": "want2"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "req2"
+          },
+          {
+            "set": "want2"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "has": "parcelN"
+            },
+            {
+              "not": {
+                "flag": "done2"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "give2",
+            "then": [
+              {
+                "run": "back2",
+                "then": [
+                  {
+                    "take": "parcelN"
+                  },
+                  {
+                    "set": "done2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "want2"
+            },
+            {
+              "not": {
+                "flag": "done2"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "req2"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "want3"
+            },
+            {
+              "not": {
+                "flag": "done3"
+              }
+            },
+            {
+              "not": {
+                "has": "parcelO"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "buy3",
+            "then": [
+              {
+                "run": "pay3",
+                "then": [
+                  {
+                    "give": "parcelO"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
           "flag": "kitchen"
         },
         "do": [
           {
-            "run": "orders"
+            "say": "bakerBye"
           }
         ]
       },
@@ -667,6 +1164,81 @@
         "do": [
           {
             "say": "pantryLook"
+          }
+        ]
+      }
+    ],
+    "chief": [
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "done2"
+            },
+            {
+              "not": {
+                "flag": "want3"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "req3"
+          },
+          {
+            "set": "want3"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "has": "parcelO"
+            },
+            {
+              "not": {
+                "flag": "done3"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "give3",
+            "then": [
+              {
+                "run": "back3",
+                "then": [
+                  {
+                    "take": "parcelO"
+                  },
+                  {
+                    "set": "done3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "flag": "want3"
+            },
+            {
+              "not": {
+                "flag": "done3"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "req3"
           }
         ]
       }

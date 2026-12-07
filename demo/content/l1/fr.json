@@ -287,6 +287,27 @@
       "en": "100",
       "sit": "money",
       "need": "Prices around this number need another listen."
+    },
+    "pourg": {
+      "t": "c'est pour",
+      "en": "it's for",
+      "sit": "bakery"
+    },
+    "painchoc": {
+      "t": "pains au chocolat",
+      "en": "chocolate pastries",
+      "sit": "bakery",
+      "need": "What did she want with the loaf?"
+    },
+    "voila": {
+      "t": "voilà",
+      "en": "here you are",
+      "sit": "home"
+    },
+    "coute": {
+      "t": "ça coûte",
+      "en": "it costs",
+      "sit": "money"
     }
   },
   "lines": {
@@ -582,40 +603,201 @@
       "t": "Parfait, merci pour l'aide !",
       "en": "Perfect, thanks for the help!"
     },
-    "orderA": {
-      "who": "baker",
-      "t": "Pour madame Roux : une tarte et deux croissants.",
-      "en": "For Mrs Roux: a tart and two croissants."
+    "req1": {
+      "who": "owner",
+      "t": "Vous allez à la boulangerie ? Il me faut quatre croissants et une tarte.",
+      "en": "Going to the bakery? I need four croissants and a tart.",
+      "words": [
+        "croissants",
+        "tartew"
+      ]
     },
-    "orderB": {
+    "req2": {
       "who": "baker",
-      "t": "Pour monsieur Petit : un pain et trois croissants.",
-      "en": "For Mr Petit: a loaf and three croissants."
+      "t": "Vous passez au café ? Je voudrais un thé et un café, s'il vous plaît.",
+      "en": "Passing the café? I'd like a tea and a coffee, please.",
+      "words": [
+        "the",
+        "cafe"
+      ]
     },
-    "orderC": {
-      "who": "baker",
-      "t": "Pour l'école : deux tartes et un pain.",
-      "en": "For the school: two tarts and a loaf."
+    "req3": {
+      "who": "chief",
+      "t": "Rapportez-moi un pain et deux pains au chocolat, s'il vous plaît.",
+      "en": "Bring me a loaf and two chocolate pastries, please.",
+      "words": [
+        "painw",
+        "painchoc"
+      ]
     },
-    "orderD": {
+    "shopHi": {
       "who": "baker",
-      "t": "Pour le port : trois baguettes et une tarte.",
-      "en": "For the harbour: three baguettes and a tart."
+      "t": "Bonjour ! Qu'est-ce que je vous sers ?",
+      "en": "Hello! What can I get you?"
     },
-    "orderRight": {
-      "who": "baker",
-      "t": "C'est exactement ça. Merci !",
-      "en": "That's exactly it. Thank you!"
+    "shopHiCafe": {
+      "who": "owner",
+      "t": "Rebonjour ! Qu'est-ce que je vous sers ?",
+      "en": "Hello again! What can I get you?"
     },
-    "orderGender": {
+    "got": {
       "who": "baker",
-      "t": "Attention : UN pain, UNE tarte.",
-      "en": "Careful: UN pain, UNE tarte."
+      "t": "Très bien, voilà.",
+      "en": "Very good, here you are."
     },
-    "orderNo": {
+    "gotCafe": {
+      "who": "owner",
+      "t": "Pour Nadia ? Très bien, voilà.",
+      "en": "For Nadia? Very good, here you are."
+    },
+    "doubt": {
       "who": "baker",
-      "t": "Hmm, ce n'est pas la commande. Écoutez encore.",
-      "en": "Hmm, that's not the order. Listen again."
+      "t": "Hmm… vous êtes sûr ? On ne m'a jamais demandé ça pour cette personne.",
+      "en": "Hmm… are you sure? That's never what they have."
+    },
+    "doubtCafe": {
+      "who": "owner",
+      "t": "Pour Nadia ? Elle ne prend jamais ça. Réfléchissez.",
+      "en": "For Nadia? She never has that. Think again."
+    },
+    "please": {
+      "who": "baker",
+      "t": "Oui… et le petit mot ?",
+      "en": "Yes… and the little word?"
+    },
+    "pleaseCafe": {
+      "who": "owner",
+      "t": "Et… vous oubliez quelque chose ?",
+      "en": "And… aren't you forgetting something?"
+    },
+    "give1": {
+      "who": "owner",
+      "t": "Ah, vous revenez ! Alors ?",
+      "en": "Ah, you're back! Well?"
+    },
+    "give2": {
+      "who": "baker",
+      "t": "Déjà là ? Qu'est-ce que vous avez ?",
+      "en": "Back already? What have you got?"
+    },
+    "give3": {
+      "who": "chief",
+      "t": "Vous avez ma commande ?",
+      "en": "Do you have my order?"
+    },
+    "giveNo1": {
+      "who": "owner",
+      "t": "Pardon ? Vous me donnez quelque chose, non ?",
+      "en": "Sorry? You're giving me something, aren't you?"
+    },
+    "giveNo2": {
+      "who": "baker",
+      "t": "Comment ? Je ne comprends pas.",
+      "en": "What? I don't understand."
+    },
+    "giveNo3": {
+      "who": "chief",
+      "t": "Plaît-il ?",
+      "en": "I beg your pardon?"
+    },
+    "cost1": {
+      "who": "owner",
+      "t": "Merci ! Ça fait combien ?",
+      "en": "Thanks! How much is it?",
+      "words": [
+        "combien"
+      ]
+    },
+    "cost2": {
+      "who": "baker",
+      "t": "Parfait. Je vous dois combien ?",
+      "en": "Perfect. How much do I owe you?",
+      "words": [
+        "combien"
+      ]
+    },
+    "cost3": {
+      "who": "chief",
+      "t": "Très bien. Ça fait combien ?",
+      "en": "Very good. How much does it come to?",
+      "words": [
+        "combien"
+      ]
+    },
+    "costNo1": {
+      "who": "owner",
+      "t": "Non, non, j'ai vu le ticket : {n} euros.",
+      "en": "No, no, I saw the receipt: {n} euros."
+    },
+    "costNo2": {
+      "who": "baker",
+      "t": "Mais non, c'est {n} euros, je connais les prix du café.",
+      "en": "No, it's {n} euros, I know the café's prices."
+    },
+    "costNo3": {
+      "who": "chief",
+      "t": "Le ticket dit {n} euros.",
+      "en": "The receipt says {n} euros."
+    },
+    "repaid1": {
+      "who": "owner",
+      "t": "Voilà votre argent. Merci pour le service !",
+      "en": "Here is your money. Thanks for the help!"
+    },
+    "repaid2": {
+      "who": "baker",
+      "t": "Tenez. Vous êtes adorable !",
+      "en": "Here. You're lovely!"
+    },
+    "repaid3": {
+      "who": "chief",
+      "t": "Voilà. Vous êtes très serviable.",
+      "en": "There. You are very helpful."
+    },
+    "lunch1": {
+      "who": "helper",
+      "t": "Alors, ces courses ! Qui boit du thé aujourd'hui ?",
+      "en": "So, those errands! Who is drinking tea today?"
+    },
+    "lunch2": {
+      "who": "helper",
+      "t": "Et Odile, qu'est-ce qu'elle mange ?",
+      "en": "And Odile, what is she eating?"
+    },
+    "lunch3": {
+      "who": "helper",
+      "t": "Tu as faim ? On mange ?",
+      "en": "Are you hungry? Shall we eat?"
+    },
+    "lunchNo": {
+      "who": "helper",
+      "t": "Mais non ! Réfléchis.",
+      "en": "No! Think."
+    },
+    "lunchNo3": {
+      "who": "helper",
+      "t": "Mais si, il faut manger !",
+      "en": "Oh yes, you have to eat!"
+    },
+    "lunchEnd": {
+      "who": "helper",
+      "t": "Tu parles de mieux en mieux. Bienvenue chez toi !",
+      "en": "You speak better and better. Welcome home!"
+    },
+    "thanks1": {
+      "who": "owner",
+      "t": "Ah, parfait !",
+      "en": "Ah, perfect!"
+    },
+    "thanks2": {
+      "who": "baker",
+      "t": "C'est gentil !",
+      "en": "That's kind!"
+    },
+    "thanks3": {
+      "who": "chief",
+      "t": "Merci bien.",
+      "en": "Thank you."
     }
   },
   "exchanges": {
@@ -1034,209 +1216,380 @@
         "till3"
       ]
     },
-    "orderA": {
+    "buy1": {
       "type": "build",
-      "line": "orderA",
-      "goal": "Build the order you hear.",
+      "line": "shopHi",
+      "goal": "Order what Gaston asked for, politely.",
       "tiles": [
+        "je",
+        "voudraisw",
+        "quatre",
+        "deux",
         "une",
         "un",
-        "deux",
-        "trois",
-        "tartew",
         "croissants",
-        "croissantw",
-        "et"
+        "tartew",
+        "et",
+        "svp"
       ],
       "practises": [
-        "une",
-        "croissants"
+        "croissants",
+        "une"
       ],
       "rules": [
         {
-          "re": "^(une tartew et deux croissants|deux croissants et une tartew)$",
-          "reply": "orderRight",
+          "re": "^(bonjour )?(je voudraisw )?(quatre croissants et une tartew|une tartew et quatre croissants) svp$",
+          "reply": "got",
           "ex": [
+            "je",
+            "voudraisw",
+            "quatre",
+            "croissants",
+            "et",
             "une",
             "tartew",
-            "et",
-            "deux",
-            "croissants"
+            "svp"
           ],
           "ok": true
         },
         {
-          "re": "^(un tartew et deux croissants|deux croissants et un tartew)$",
-          "reply": "orderGender",
+          "re": "^(bonjour )?(je voudraisw )?(quatre croissants et une tartew|une tartew et quatre croissants)$",
+          "reply": "please",
           "ex": [
-            "un",
-            "tartew",
+            "je",
+            "voudraisw",
+            "quatre",
+            "croissants",
             "et",
-            "deux",
-            "croissants"
+            "une",
+            "tartew"
           ],
-          "miss": "une"
+          "miss": "svp"
         }
       ],
       "fallback": {
-        "reply": "orderNo",
-        "miss": "une"
+        "reply": "doubt",
+        "miss": "croissants"
       }
     },
-    "orderB": {
+    "buy2": {
       "type": "build",
-      "line": "orderB",
-      "goal": "Build the order you hear.",
+      "line": "shopHiCafe",
+      "goal": "Order what Nadia asked for, politely.",
       "tiles": [
-        "un",
-        "une",
-        "trois",
-        "deux",
-        "painw",
-        "croissants",
-        "croissantw",
-        "et"
+        "je",
+        "voudraisw",
+        "the",
+        "cafe",
+        "croissant",
+        "du",
+        "lait",
+        "et",
+        "svp"
       ],
       "practises": [
-        "un",
-        "croissants"
+        "the"
       ],
       "rules": [
         {
-          "re": "^(un painw et trois croissants|trois croissants et un painw)$",
-          "reply": "orderRight",
+          "re": "^(bonjour )?(je voudraisw )?(the et cafe|cafe et the) svp$",
+          "reply": "gotCafe",
           "ex": [
-            "un",
-            "painw",
+            "je",
+            "voudraisw",
+            "the",
             "et",
-            "trois",
-            "croissants"
+            "cafe",
+            "svp"
           ],
           "ok": true
         },
         {
-          "re": "^(une painw et trois croissants|trois croissants et une painw)$",
-          "reply": "orderGender",
+          "re": "^(bonjour )?(je voudraisw )?(the et cafe|cafe et the)$",
+          "reply": "pleaseCafe",
           "ex": [
-            "une",
-            "painw",
+            "je",
+            "voudraisw",
+            "the",
             "et",
-            "trois",
-            "croissants"
+            "cafe"
           ],
-          "miss": "un"
+          "miss": "svp"
         }
       ],
       "fallback": {
-        "reply": "orderNo",
-        "miss": "un"
+        "reply": "doubtCafe",
+        "miss": "the"
       }
     },
-    "orderC": {
+    "buy3": {
       "type": "build",
-      "line": "orderC",
-      "goal": "Build the order you hear.",
+      "line": "shopHi",
+      "goal": "Order what Odile asked for, politely.",
       "tiles": [
-        "deux",
-        "trois",
+        "je",
+        "voudraisw",
         "un",
         "une",
-        "tartes",
-        "tartew",
+        "deux",
+        "trois",
         "painw",
-        "et"
+        "painchoc",
+        "tartew",
+        "et",
+        "svp"
       ],
       "practises": [
+        "painchoc",
         "un"
       ],
       "rules": [
         {
-          "re": "^(deux tartes et un painw|un painw et deux tartes)$",
-          "reply": "orderRight",
+          "re": "^(bonjour )?(je voudraisw )?(un painw et deux painchoc|deux painchoc et un painw) svp$",
+          "reply": "got",
           "ex": [
-            "deux",
-            "tartes",
-            "et",
+            "je",
+            "voudraisw",
             "un",
-            "painw"
+            "painw",
+            "et",
+            "deux",
+            "painchoc",
+            "svp"
           ],
           "ok": true
         },
         {
-          "re": "^(deux tartes et une painw|une painw et deux tartes)$",
-          "reply": "orderGender",
+          "re": "^(bonjour )?(je voudraisw )?(un painw et deux painchoc|deux painchoc et un painw)$",
+          "reply": "please",
           "ex": [
-            "deux",
-            "tartes",
+            "je",
+            "voudraisw",
+            "un",
+            "painw",
             "et",
-            "une",
-            "painw"
+            "deux",
+            "painchoc"
           ],
-          "miss": "un"
+          "miss": "svp"
         }
       ],
       "fallback": {
-        "reply": "orderNo",
-        "miss": "un"
+        "reply": "doubt",
+        "miss": "painchoc"
       }
     },
-    "orderD": {
-      "type": "build",
-      "line": "orderD",
-      "goal": "Build the order you hear.",
-      "tiles": [
-        "trois",
-        "deux",
-        "une",
-        "un",
-        "baguettes",
-        "baguettew",
-        "tartew",
-        "et"
-      ],
-      "practises": [
-        "une",
-        "baguettes"
-      ],
-      "rules": [
+    "pay1": {
+      "type": "number",
+      "goal": "Pay the price you hear, and remember it.",
+      "line": "price",
+      "retry": "priceNo",
+      "done": "paid",
+      "min": 6,
+      "max": 11,
+      "charge": true,
+      "store": "p1"
+    },
+    "back1": {
+      "type": "number",
+      "goal": "Say what it cost, from memory.",
+      "line": "cost1",
+      "retry": "costNo1",
+      "done": "repaid1",
+      "min": 6,
+      "max": 11,
+      "recall": "p1",
+      "refund": true
+    },
+    "pay2": {
+      "type": "number",
+      "goal": "Pay the price you hear, and remember it.",
+      "line": "milkPrice",
+      "retry": "milkPriceNo",
+      "done": "milkPaid",
+      "min": 3,
+      "max": 7,
+      "charge": true,
+      "store": "p2"
+    },
+    "back2": {
+      "type": "number",
+      "goal": "Say what it cost, from memory.",
+      "line": "cost2",
+      "retry": "costNo2",
+      "done": "repaid2",
+      "min": 3,
+      "max": 7,
+      "recall": "p2",
+      "refund": true
+    },
+    "pay3": {
+      "type": "number",
+      "goal": "Pay the price you hear, and remember it.",
+      "line": "price",
+      "retry": "priceNo",
+      "done": "paid",
+      "min": 5,
+      "max": 11,
+      "charge": true,
+      "store": "p3"
+    },
+    "back3": {
+      "type": "number",
+      "goal": "Say what it cost, from memory.",
+      "line": "cost3",
+      "retry": "costNo3",
+      "done": "repaid3",
+      "min": 5,
+      "max": 11,
+      "recall": "p3",
+      "refund": true
+    },
+    "give1": {
+      "type": "choice",
+      "turns": [
         {
-          "re": "^(trois baguettes et une tartew|une tartew et trois baguettes)$",
-          "reply": "orderRight",
-          "ex": [
-            "trois",
-            "baguettes",
-            "et",
-            "une",
-            "tartew"
-          ],
-          "ok": true
+          "line": "give1",
+          "choices": [
+            {
+              "t": "Voilà vos croissants et votre tarte.",
+              "ok": true,
+              "words": [
+                "voila"
+              ]
+            },
+            {
+              "t": "Voilà votre pain et votre thé.",
+              "reply": "giveNo1",
+              "miss": "voila"
+            },
+            {
+              "t": "Je suis une tarte.",
+              "reply": "giveNo1",
+              "miss": "voila"
+            }
+          ]
+        }
+      ],
+      "end": "thanks1"
+    },
+    "give2": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "give2",
+          "choices": [
+            {
+              "t": "Voilà : un thé et un café.",
+              "ok": true,
+              "words": [
+                "voila"
+              ]
+            },
+            {
+              "t": "Voilà : une thé et une café.",
+              "reply": "giveNo2",
+              "miss": "un"
+            },
+            {
+              "t": "Voilà : deux croissants.",
+              "reply": "giveNo2",
+              "miss": "voila"
+            }
+          ]
+        }
+      ],
+      "end": "thanks2"
+    },
+    "give3": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "give3",
+          "choices": [
+            {
+              "t": "Oui, voilà un pain et deux pains au chocolat.",
+              "ok": true,
+              "words": [
+                "voila"
+              ]
+            },
+            {
+              "t": "Oui, voilà deux pains et un chocolat.",
+              "reply": "giveNo3",
+              "miss": "painchoc"
+            },
+            {
+              "t": "Non, je voudrais du pain.",
+              "reply": "giveNo3",
+              "miss": "voila"
+            }
+          ]
+        }
+      ],
+      "end": "thanks3"
+    },
+    "lunch": {
+      "type": "choice",
+      "turns": [
+        {
+          "line": "lunch1",
+          "choices": [
+            {
+              "t": "Nadia boit du thé.",
+              "ok": true
+            },
+            {
+              "t": "Gaston boit du thé.",
+              "reply": "lunchNo"
+            },
+            {
+              "t": "Odile boit du thé.",
+              "reply": "lunchNo"
+            }
+          ]
         },
         {
-          "re": "^(trois baguettes et un tartew|un tartew et trois baguettes)$",
-          "reply": "orderGender",
-          "ex": [
-            "trois",
-            "baguettes",
-            "et",
-            "un",
-            "tartew"
-          ],
-          "miss": "une"
+          "line": "lunch2",
+          "choices": [
+            {
+              "t": "Du pain et des pains au chocolat.",
+              "ok": true,
+              "words": [
+                "painchoc"
+              ]
+            },
+            {
+              "t": "Une tarte et des croissants.",
+              "reply": "lunchNo",
+              "miss": "painchoc"
+            },
+            {
+              "t": "Un thé et un café.",
+              "reply": "lunchNo",
+              "miss": "painchoc"
+            }
+          ]
+        },
+        {
+          "line": "lunch3",
+          "choices": [
+            {
+              "t": "Oui, j'ai faim !",
+              "ok": true,
+              "words": [
+                "jai"
+              ]
+            },
+            {
+              "t": "Oui, je suis faim !",
+              "reply": "lunchNo3",
+              "miss": "jai"
+            }
+          ]
         }
       ],
-      "fallback": {
-        "reply": "orderNo",
-        "miss": "une"
-      }
-    },
-    "orders": {
-      "type": "pool",
-      "of": [
-        "orderA",
-        "orderB",
-        "orderC",
-        "orderD"
-      ]
+      "end": "lunchEnd"
     }
   },
   "ui": {
@@ -1252,13 +1605,26 @@
     "goal.helper": "The first room is ready. Talk to Sacha about the kitchen.",
     "goal.shop": "Do the shopping: the bakery and the café. Press R to hear the list.",
     "goal.back": "Take the shopping back to Sacha at the inn.",
-    "goal.free": "Kitchen stocked: end of Level 1. Gaston and Nadia have more practice for you.",
+    "goal.free": "End of Level 1. Gaston has till practice if you want it.",
     "verb.kitchen": "open the kitchen door",
-    "verb.pantry": "look at the shelves"
+    "verb.pantry": "look at the shelves",
+    "goal.e1ask": "Kitchen stocked. Gaston looks as if he needs a favour.",
+    "goal.e1buy": "Buy what Gaston asked for at the bakery. R repeats the request.",
+    "goal.e1give": "Take the order to Gaston.",
+    "goal.e2ask": "Call in at the bakery: Nadia may want something in turn.",
+    "goal.e2buy": "Get what Nadia asked for at the café. R repeats the request.",
+    "goal.e2give": "Take the order to Nadia.",
+    "goal.e3ask": "Someone at the station has heard you run errands.",
+    "goal.e3buy": "Buy what Odile asked for at the bakery. R repeats the request.",
+    "goal.e3give": "Take the order to Odile.",
+    "goal.lunch": "Errands done. Go and tell Sacha at the inn."
   },
   "items": {
     "key": "key",
     "bread": "bread",
-    "milk": "milk"
+    "milk": "milk",
+    "parcelG": "Gaston's order",
+    "parcelN": "Nadia's order",
+    "parcelO": "Odile's order"
   }
 }

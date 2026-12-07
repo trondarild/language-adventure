@@ -42,7 +42,9 @@ Status: built. All three conditions are met in automated tests; the user's play 
 - Add recurrence: items in the journal's "needs" are fed back into later requests.
 - Add the support-level suggestion after a run of successes or failures.
 
-Status: the mechanics listed above are built and pass automated tests. Content is thin: an estimated 20 to 30 minutes including repeatable practice, short of the target. The user's play test is outstanding.
+Status: the mechanics listed above are built and pass automated tests. Content is thin: an estimated 20 to 30 minutes including repeatable practice, short of the target. Play test: the language feels integrated, difficulty and French are fine, and the game is quick to play through. The mechanics stand; length is the shortfall.
+
+Second pass: both levels lengthened with relay errands (remember what one person wants or says, act on it elsewhere, report back). The echo-style bakery practice was removed after the user found it tacked on. The new material is untested by play.
 
 Done when a play session of about an hour holds together. This is the point to judge the central question, whether the language carries the game, and to change the mechanics if it does not. Writing the later levels waits for that judgement.
 

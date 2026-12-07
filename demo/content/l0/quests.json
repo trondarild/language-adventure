@@ -49,12 +49,85 @@
           },
           {
             "not": {
+              "flag": "form"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
+      },
+      "text": "goal.form"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "not": {
+              "has": "bag"
+            }
+          },
+          {
+            "not": {
               "flag": "coffee"
             }
           }
         ]
       },
       "text": "goal.bag"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "not": {
+              "flag": "trainAsked"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
+      },
+      "text": "goal.sacha"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "not": {
+              "flag": "platformKnown"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
+      },
+      "text": "goal.train"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "not": {
+              "flag": "platform"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
+      },
+      "text": "goal.tell"
     }
   ],
   "interactions": {
@@ -98,6 +171,77 @@
         ]
       },
       {
+        "if": {
+          "all": [
+            {
+              "not": {
+                "flag": "trainAsked"
+              }
+            },
+            {
+              "not": {
+                "flag": "coffee"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "trainAsk"
+          },
+          {
+            "set": "trainAsked"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "not": {
+                "flag": "platformKnown"
+              }
+            },
+            {
+              "not": {
+                "flag": "coffee"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "say": "trainAsk"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "not": {
+                "flag": "platform"
+              }
+            },
+            {
+              "not": {
+                "flag": "coffee"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "tellPlatform",
+            "then": [
+              {
+                "set": "platform"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "do": [
           {
             "say": "goCafe"
@@ -115,6 +259,43 @@
         "do": [
           {
             "say": "chiefHello"
+          }
+        ]
+      },
+      {
+        "if": {
+          "all": [
+            {
+              "has": "bag"
+            },
+            {
+              "flag": "trainAsked"
+            },
+            {
+              "not": {
+                "flag": "platformKnown"
+              }
+            },
+            {
+              "not": {
+                "flag": "coffee"
+              }
+            }
+          ]
+        },
+        "do": [
+          {
+            "run": "askTrain",
+            "then": [
+              {
+                "run": "hearPlatform",
+                "then": [
+                  {
+                    "set": "platformKnown"
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -146,6 +327,23 @@
         ]
       },
       {
+        "if": {
+          "not": {
+            "flag": "form"
+          }
+        },
+        "do": [
+          {
+            "run": "form",
+            "then": [
+              {
+                "set": "form"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "do": [
           {
             "run": "locker",
@@ -158,5 +356,27 @@
         ]
       }
     ]
-  }
+  },
+  "replay": [
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "trainAsked"
+          },
+          {
+            "not": {
+              "flag": "platformKnown"
+            }
+          },
+          {
+            "not": {
+              "flag": "coffee"
+            }
+          }
+        ]
+      },
+      "line": "trainAsk"
+    }
+  ]
 }

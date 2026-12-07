@@ -91,7 +91,7 @@
                   "flag": "greeted"
                 },
                 {
-                  "has": "bag"
+                  "flag": "platform"
                 }
               ]
             },
